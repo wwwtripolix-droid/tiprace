@@ -160,6 +160,8 @@ const CITY = { ox: -32000, circ: [], rects: [], zones: [], cars: [], places: [],
     pts.push({ x: n[1][2], z: n[1][3] }); if (s === T.last && (!s.ow || T.lastAt >= at - 5)) add(s, at, T.lastAt); else { const turn = d => { const q = on(s, at); return (q[2] * hx + q[3] * hz) * d < -.3 ? 45 : 0; }, ca = at * (s.ow ? 6 : 1) + T.D[s.a] + turn(-1), cb = s.L - at + T.D[s.b] + turn(1); let i = ca < cb ? s.a : s.b; add(s, at, ca < cb ? 0 : s.L); for (let k = 0; k < 400; k++) { const e = T.nx[i]; if (!e) break; const f = e.a === i; add(e, f ? 0 : e.L, f ? e.L : 0); i = f ? e.b : e.a; } add(T.last, i === T.last.a ? 0 : T.last.L, T.lastAt); }
     // أول نقطة للسهم أمام السيارة بنحو 26 مترًا
     let left = s.rk > 2 ? 26 : 12, i = 1; for (; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], l = Math.hypot(b.x - a.x, b.z - a.z); if (l >= left) { const t = left / l; return [{ x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t) }, ...pts.slice(i)]; } left -= l; } return [p]; };
+  // إنقاذ: أقرب شارع واسع، باتجاه سيره
+  T.rescue = me => { const n = nearest(me.x, me.z, s => s.sc && s.hw >= 2.6 && s.L > 8); if (!n) return; const s = n[0], q = on(s, clamp(n[1][1], 3, s.L - 3)), d = s.ow || q[2] * Math.sin(me.yaw) - q[3] * Math.cos(me.yaw) >= 0 ? 1 : -1, yaw = Math.atan2(q[2] * d, -q[3] * d); Object.assign(me, { x: q[0], z: q[1], yaw, beta: yaw, v: 0, w: 0, slip: 0, drift: false, sk: null }); for (const c of T.cars) if (Math.hypot(c.x - me.x, c.z - me.z) < 9) { drop(c, me, true); T.put(c); } T.path = T.route(me); };
   T.left = me => { let x = me.x, z = me.z, d = 0; for (const p of T.path || []) { d += Math.hypot(p.x - x, p.z - z); x = p.x; z = p.z; } return d; };
 
   /* الخرائط: تُرسم الخريطة مرة واحدة ثم تُقصّ */
