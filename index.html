@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>سباق طريق الشط</title>
+<meta name="description" content="لعبة قيادة ثلاثية الأبعاد على طريق الشط في طرابلس: سباق، ميكروباص، درفت وقيادة بلا نهاية.">
+<meta property="og:title" content="سباق طريق الشط">
+<meta property="og:description" content="سق في طرابلس من هاتفك مباشرة، بلا تحميل.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#0c2430;--deep:#0f3240;--sand:#ffe9cf;--coral:#ff6b4a;--sea:#48c4c0;--w:#fff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--w);font:500 16px/1.45 Tajawal,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+h1,h2,.big{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;min-height:44px}
+button:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="مشهد السباق"></canvas>
+
+<style>
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#menu>*{pointer-events:auto}
+#top{padding:18px 20px 40px;background:linear-gradient(#0c2430cc,#0c243000);pointer-events:none}
+#gear{position:absolute;left:16px;top:16px;width:48px;height:48px;border-radius:14px;background:#0c2430b0;display:grid;place-items:center;pointer-events:auto}#gear svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+#top h1{font-size:clamp(34px,9vw,52px);color:var(--sand)}
+#top p{margin:2px 0 0;font-weight:700}
+#panel{background:var(--ink);padding:14px 18px 18px;width:100%;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;display:grid;gap:9px}
+#pick{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}
+#pick button{font-size:30px;height:48px;border-radius:14px;background:var(--deep)}
+#pick h2{font-size:30px;color:var(--sand)}
+#pick p{margin:0;font-size:14px;color:#bcd3d8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px;font-weight:700}
+.stats i{display:block;height:8px;border-radius:4px;background:#1d4757;overflow:hidden;margin-top:3px}
+.stats b{display:block;height:100%;background:var(--sea);transition:width .25s}
+#cols{display:flex;justify-content:center;gap:4px}
+#cols button{width:39px;height:44px;min-height:39px;height:39px;border-radius:50%;border:5px solid var(--ink);box-shadow:0 0 0 2px transparent}
+#cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--w)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--deep);border-radius:14px;padding:4px}
+.seg button{border-radius:11px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+#purse{position:absolute;left:16px;top:72px;height:36px;padding:0 14px;border-radius:14px;background:#0c2430b0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}#purse i{width:18px;height:18px;border-radius:50%;background:#f5b93a;border:3px solid #c98512}
+#opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#opts button{background:var(--deep);border-radius:14px;font-weight:800;line-height:1.2;padding:7px 4px;font-size:16px}#opts small{display:block;font-size:13px;font-weight:500;color:#bcd3d8}#opts button:disabled{opacity:.35}
+#act{display:grid;grid-template-columns:1fr 66px 62px 70px;gap:8px}#act button:not(#go){background:var(--deep);border-radius:16px;font-weight:800}#go.lock{background:#f5b93a;font-size:22px}
+#modes{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr)}#modes button{min-height:40px;font-size:15px;padding:0;white-space:nowrap}
+#go{background:var(--coral);color:#2a0b03;font:400 27px/1 Lalezar,Tajawal,sans-serif;border-radius:16px;min-height:58px}
+#hint{margin:0;font-size:14px;text-align:center;color:#bcd3d8;min-height:1.45em}
+@media(orientation:landscape) and (max-height:620px){
+ #gear,#purse{left:calc(min(400px,52vw) + 14px)}#gear{top:auto;bottom:14px}#purse{top:auto;bottom:72px}
+ #menu{flex-direction:row;align-items:stretch}#top{flex:1;background:none}
+ #panel{width:min(400px,52vw);margin:0;border-radius:0 22px 22px 0;align-content:center;gap:7px;padding:8px 16px;order:2;overflow:auto;touch-action:pan-y}
+ #hint{display:none}#go{min-height:48px}}
+</style>
+<section id="menu">
+ <div id="top"><div id="purse"><i></i><span id="coins">0</span></div><button id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg></button><h1>سباق طريق الشط</h1><p id="sub">طرابلس · من برج طرابلس إلى السندباد</p></div>
+ <div id="panel">
+  <div id="pick"><button id="prev" aria-label="السيارة السابقة">›</button><div><h2 id="cname"></h2><p id="cdesc"></p></div><button id="next" aria-label="السيارة التالية">‹</button></div>
+  <div class="stats"><div>السرعة<i><b id="s0"></b></i></div><div>التسارع<i><b id="s1"></b></i></div><div>الثبات<i><b id="s2"></b></i></div></div>
+  <div id="cols" aria-label="لون السيارة"></div>
+  <div class="seg" id="modes" aria-label="نوع اللعب"><button data-v="bus">ميكروباص</button><button data-v="endless">بلا نهاية</button><button data-v="race">سباق</button><button data-v="pass">اجتياز</button><button data-v="drift">درفت</button><button data-v="free">جولة حرة</button></div>
+  <div id="opts"><button id="oS"></button><button id="oT"></button><button id="oD"></button></div>
+  <div id="act"><button id="go">انطلق</button><button id="bA">الأغاني</button><button id="bT">تطوير</button><button id="bM">المهمات</button></div>
+  <p id="hint"></p>
+ </div>
+</section>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 6px #0009}
+#hud button{pointer-events:auto}
+#bar{position:absolute;top:12px;inset-inline:14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+#pos{font-size:44px;color:var(--sand)}#pos small{font-size:22px;color:#fff}
+#mid{padding-top:8px;text-align:center;font-weight:800}
+.arena #track{visibility:hidden}#track{height:8px;border-radius:4px;background:#0c2430aa;position:relative;margin-bottom:8px}
+#track i{position:absolute;top:-3px;width:14px;height:14px;margin-right:-7px;border-radius:50%;background:#fff}
+#track i.me{background:var(--coral);width:18px;height:18px;top:-5px;margin-right:-9px;border:2px solid #fff}
+#tools{display:flex;gap:5px}
+#tools button{width:44px;height:44px;border-radius:12px;background:#0c2430b0;display:grid;place-items:center}
+#tools svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#msg{position:absolute;top:27%;inset-inline:10px;text-align:center}
+#msg .m1{font-size:clamp(30px,8vw,44px);transition:opacity .25s}
+#msg .m2{font-weight:800;font-size:18px;color:var(--sand);min-height:1.5em}
+#count{position:absolute;inset:30% 0 auto;text-align:center;font-size:130px;color:var(--sand)}
+#low{position:absolute;bottom:0;inset-inline:0;padding:0 12px 18px;direction:ltr;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:6px}
+#steer{display:flex;gap:8px}#pedals{display:grid;grid-template-columns:68px 68px;gap:8px;align-items:end}
+#low button{border-radius:20px;background:#0c2430a6;border:1.5px solid #ffffff2e;display:grid;place-items:center;align-content:center;font-weight:800;font-size:15px;line-height:1.15;touch-action:none}
+#low svg{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;width:38px;height:38px}
+#steer button{width:72px;height:104px}#pedals button{height:92px}#pedals #bK,#pedals #bN{height:54px;font-size:14px;border-radius:16px}#pedals small{font-size:11px}
+#low button.on{background:#ffffff70}#low #bB{background:#7e1f16b8}#low #bB.on{background:#ff7a66}#low #bG{background:#1b5f43b8}#low #bG.on{background:#63d69a}#low #bK.lit{background:#1b7a4d;border-color:#8ff0b8}
+#low #bN{background:#ff6b4ae0;color:#2a0b03;text-shadow:none}#low #bN.on{background:#ffd0a0}#low #bN.empty{background:#0c2430a6;color:#bcd3d8}
+#wheel{width:148px;height:148px;touch-action:none;pointer-events:auto}#wheel svg{width:100%;height:100%;stroke:none;transition:transform .18s}#wheel.on svg{transition:none}
+#stick{position:absolute;bottom:0;width:48vw;height:min(62dvh,440px);touch-action:none;pointer-events:auto}[data-side=right] #stick{right:0}[data-side=left] #stick{left:0}
+#base{position:absolute;bottom:22px;width:160px;height:160px;display:grid;place-items:center;pointer-events:none;opacity:.8;transition:opacity .2s}[data-side=right] #base{right:20px}[data-side=left] #base{left:20px}#stick.on #base{opacity:1}#base svg{position:absolute;inset:0;width:100%!important;height:100%!important;stroke:none!important;filter:drop-shadow(0 1px 3px #000a)}
+#knob{width:54px;height:54px;border-radius:50%;background:#ffffffe8;border:7px solid #ff6b4a;box-shadow:0 4px 12px #0008;transition:transform .12s}#stick.on #knob{transition:none}#stick.go #knob{border-color:#3fbf7c}#stick.br #knob{border-color:#ff4a36;background:#ffd6d0}#stick.br #barc{stroke-width:13}#stick.ni #knob{border-color:#ffb35c;box-shadow:0 0 22px 6px #ff8a4c}.arena #nz,.bus #nz,.bus #narc,.arena #narc{display:none}
+[data-st=arrows] #stick,[data-st=wheel] #stick,[data-st=stick] #wheel,[data-st=stick] #steer button,[data-st=arrows] #wheel,[data-st=wheel] #steer button,[data-gas=auto] #bG,[data-st=stick] #bG,.arena #bK{display:none}[data-gas=auto] #bB,[data-st=stick] #bB{grid-column:1/-1}.arena #bN{grid-column:1/-1}
+.inside #gauge{visibility:hidden}
+[data-side=right] #steer{order:3}[data-side=right] #pedals{order:1}[data-side=right] #gauge{order:2}
+#busbar{position:absolute;top:70px;left:130px;right:14px;background:#0c2430d9;border-radius:14px;padding:8px 12px;display:none;grid-template-columns:1fr auto;gap:2px 8px;text-shadow:none;font-size:15px}.bus #busbar{display:grid}#busbar b{font-size:16px}#busbar i{grid-column:1/-1;height:7px;border-radius:4px;background:#1d4757;overflow:hidden}#busbar u{display:block;height:100%;width:100%}.bus #alert{top:140px}.bus #bN,.mbus #cols,.mbus #prev,.mbus #next{display:none!important}.bus #bK{grid-column:1/-1}.mbus #pick{grid-template-columns:1fr}
+#xtra{position:absolute;bottom:138px;left:12px;display:flex;gap:8px;direction:ltr}#xtra button{width:60px;height:50px;border-radius:16px;background:#0c2430a6;border:1.5px solid #ffffff2e;font-weight:800;touch-action:none}#xtra button.on{background:#ffffff80}[data-side=right] #xtra{left:auto;right:12px}[data-st=wheel] #xtra{bottom:180px}[data-st=stick] #xtra{bottom:206px}.arena #xtra{display:none}.hp{display:block;height:9px;border-radius:5px;background:#0c2430aa;overflow:hidden;margin:0 0 5px}.hp i{display:block;height:100%;transition:width .3s}
+#fade{position:fixed;inset:0;background:var(--ink);display:grid;place-items:center;font:400 26px Lalezar,Tajawal,sans-serif;color:var(--sand);text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .4s}#fade.on{opacity:1}#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s}#flash.on{opacity:.85;transition:none}
+#mapbox{position:absolute;top:66px;left:14px;width:104px;pointer-events:auto;cursor:pointer;text-align:center}#mini{width:104px;height:122px;border-radius:16px;border:2px solid #ffffffb0;display:block}#mnext{display:block;margin-top:3px;font-size:13px;font-weight:800}#mnext.hot{color:#ff9a86}.arena #mapbox{display:none}
+#alert{position:absolute;top:70px;right:14px;left:130px;padding:8px 12px;border-radius:14px;background:#0c2430d9;font-weight:800;font-size:15px;line-height:1.3;text-align:center;text-shadow:none}#alert.warn{background:#f0a02c;color:#241501}#alert.danger{background:#e0301e}#alert.ok{background:#1b7a4d}
+#gauge{text-align:center;padding-bottom:4px;direction:rtl}
+#spd{font-size:54px;font-variant-numeric:tabular-nums;line-height:.95}
+#gauge small{font-size:14px;font-weight:700}
+#nit{height:9px;border-radius:5px;background:#0c2430aa;overflow:hidden;max-width:180px;margin:5px auto 0}#nit b{display:block;height:100%;background:var(--coral);width:0}
+@media(max-width:480px){#tools button{width:40px}#low{padding-inline:8px}#steer button{width:64px;height:100px}#pedals{grid-template-columns:62px 62px;gap:6px}#spd{font-size:38px}#wheel{width:138px;height:138px}#nit{max-width:70px}}
+@media(max-height:480px){#busbar{left:auto;width:270px;top:62px}.bus #alert{top:134px}#xtra{bottom:112px}[data-st=wheel] #xtra,[data-st=stick] #xtra{bottom:auto;top:62px;left:118px}[data-side=right][data-st] #xtra{bottom:auto;top:62px;left:118px;right:auto}#msg{top:17%}#msg .m1{font-size:30px}#count{inset:16% 0 auto}#spd{font-size:42px}#nit{width:110px}#low{padding-bottom:10px}#steer button{height:92px}#pedals button{height:78px}#pedals #bK,#pedals #bN{height:46px}#mapbox{top:62px;width:92px}#mini{width:92px;height:92px;object-fit:cover}#alert{left:auto;right:14px;top:62px;max-width:250px}}
+#over{position:fixed;inset:0;display:grid;place-items:center;background:#0c2430c4;padding:14px;z-index:5}
+#card{background:var(--ink);border-radius:22px;padding:20px;width:min(420px,100%);max-height:94dvh;overflow:auto;touch-action:pan-y;text-align:center;display:grid;gap:12px}
+#card h2{font-size:36px;color:var(--sand)}#card p{margin:0}
+#card dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 12px;text-align:start;font-size:17px}#card dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+#card button{border-radius:14px;min-height:52px;font-weight:800;background:var(--deep)}#card .p{background:var(--coral);color:#2a0b03;font-size:19px}
+#big{width:100%;border-radius:14px;max-height:62dvh;object-fit:contain;background:#12303c}.lg{display:flex;gap:6px;justify-content:center;align-items:center;font-size:14px;flex-wrap:wrap}.lg i{width:14px;height:14px;border-radius:4px;margin-inline-start:8px}
+#card .coin{font:400 34px Lalezar,Tajawal,sans-serif;color:#f5b93a}#card .coin small{font:500 15px Tajawal,sans-serif;color:#bcd3d8}#card .won{background:#1b7a4d;border-radius:12px;padding:8px;font-weight:700}.mis{display:grid;grid-template-columns:1fr auto;gap:6px 10px;text-align:start;background:var(--deep);border-radius:14px;padding:12px}.mis span{color:#f5b93a;font-weight:800}.mis .stats{grid-column:1/-1;display:block}#card .row small{display:block;font-weight:500;font-size:13px;color:#bcd3d8}#card button:disabled{opacity:.45}.dots{display:flex;gap:5px;justify-content:center;margin-bottom:4px}.dots i{width:22px;height:6px;border-radius:3px;background:#1d4757}.dots i.f{background:var(--sea)}
+#sl{display:grid;gap:8px}.song{display:grid;grid-template-columns:1fr auto;gap:6px}.song button{text-align:start;padding:0 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.song .x{color:#ff9a86}.add{display:grid;place-items:center;min-height:52px;border-radius:14px;border:2px dashed #48c4c0;font-weight:800;cursor:pointer;position:relative}.add input{position:absolute;inset:0;opacity:0;font-size:16px}#card .note{font-size:14px;color:#bcd3d8}
+.row{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:8px;text-align:start;font-weight:700;font-size:15px}#card .seg button{min-height:44px;border-radius:11px;background:none;font-weight:700}#card .seg button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+/* وضع الجويستيك: إبهام واحد للقيادة، والمساعدات في الجهة الأخرى */
+#xtra svg{width:26px;height:26px;fill:#ffc04a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#xtra #bSL.on,#xtra #bSR.on,#xtra #bSH.on{background:#ffc04a}#xtra .on svg{fill:#241501}
+#sign{position:absolute;top:66px;left:130px;right:112px;background:#0f6b4b;border:2px solid #ffffffd0;border-radius:10px;padding:5px 10px;display:grid;grid-template-columns:1fr;line-height:1.2;text-shadow:none}#sign small{display:none}#sign b{font-size:15px}#sign span{font:400 20px/1.1 Lalezar,Tajawal,sans-serif;color:#ffe08a}.arena #sign,.bus #sign{display:none}
+#gauge{position:absolute;top:62px;right:14px;width:88px;bottom:auto;padding:0;order:0}#spd{font-size:44px!important}#nit{display:none}.arena #nit{display:block}#busbar{right:112px;grid-template-columns:1fr;font-size:14px;padding:6px 10px}#busbar b{font-size:14px;line-height:1.2}
+#alert{top:134px;left:130px}.bus #alert{top:150px}#low{position:static;display:block;padding:0}#low #steer{position:absolute;bottom:18px;z-index:1}#low #pedals{position:absolute;bottom:18px;z-index:2}
+[data-side=right] #steer{right:12px}[data-side=right] #pedals{left:12px}[data-side=left] #steer{left:12px}[data-side=left] #pedals{right:12px}
+[data-st=stick] #low #steer{inset:auto 0 0 0;height:0}[data-st=stick] #bB,[data-st=stick] #bG,[data-st=stick]:not(.arena) #bN{display:none!important}[data-st=stick] #pedals{grid-template-columns:auto;bottom:146px!important}[data-st=stick] #low #bK{width:74px;height:74px;border-radius:50%;grid-column:auto}[data-st=stick].arena #low #bN{width:104px;height:104px;border-radius:50%;font-size:17px}[data-st=stick].arena #pedals{bottom:34px!important}
+#xtra{direction:ltr;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;width:176px;bottom:18px!important;top:auto!important}#xtra button{width:auto;height:52px;display:grid;place-items:center;grid-column:span 2}#xtra #bH,#xtra #bF{grid-column:span 3;order:-1}[data-side=right] #xtra{left:12px!important;right:auto!important}[data-side=left] #xtra{right:12px!important;left:auto!important}
+body:not([data-st=stick]) #xtra{bottom:186px!important}
+@media(max-height:480px){#sign{left:auto;width:190px;right:120px;top:62px;grid-template-columns:1fr auto;align-items:center}#busbar{right:120px;left:auto;width:250px;top:60px}#alert,.bus #alert{top:60px;left:120px;right:auto;max-width:none;width:min(300px,34vw)}#pos{font-size:34px}#gauge{top:54px}#base{bottom:14px}#msg{top:33%}[data-st=stick] #pedals{bottom:142px!important}[data-st=stick] #low #bK{width:62px;height:62px}#xtra button{height:50px}body:not([data-st=stick]) #xtra{bottom:auto!important;top:150px!important;grid-template-columns:repeat(5,1fr);width:240px}body:not([data-st=stick]) #xtra button{grid-column:auto!important;height:44px}}
+.inside #gauge{visibility:visible}
+</style>
+<section id="hud" hidden>
+ <div id="bar"><div id="pos" class="big"></div><div id="mid"><div id="track"></div><span id="clock"></span></div>
+ <div id="tools"><button id="bR2" aria-label="الأغنية التالية"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.500" cy="16" r="2.500"/></svg></button><button id="bC" aria-label="تغيير الكاميرا"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button id="bS" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wav" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg></button><button id="bP" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div></div>
+ <div id="msg"><div class="m1 big" id="m1"></div><div class="m2" id="m2"></div></div>
+ <div id="count" class="big"></div>
+ <div id="mapbox"><canvas id="mini" width="220" height="260" role="button" aria-label="افتح الخريطة"></canvas><span id="mnext"></span></div>
+ <div id="busbar"><b id="bNext"></b><span id="bOn"></span><i><u id="bSat"></u></i></div>
+ <div id="alert" role="status" hidden></div>
+ <div id="xtra"><button id="bH" aria-label="البوق">بوق</button><button id="bF" aria-label="النور العالي">نور</button><button id="bSL" aria-label="إشارة يسار"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7v-4h9V9h-9z"/></svg></button><button id="bSH" aria-label="إشارة انتظار"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.500v.1" stroke="#0c2430"/></svg></button><button id="bSR" aria-label="إشارة يمين"><svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7v-4H4V9h9z"/></svg></button></div>
+ <div id="sign"><small>القادم</small><b id="sN"></b><span id="sD"></span></div>
+ <div id="low"><div id="steer"><div id="stick" aria-label="جويستيك القيادة"><div id="base"><svg viewBox="0 0 160 160"><g fill="none" stroke-linecap="round" stroke-width="5"><path d="M41 28a65 65 0 0 1 78 0" stroke="#0c243090" stroke-width="11"/><path id="narc" d="M41 28a65 65 0 0 1 78 0" pathLength="100" stroke-dasharray="100" stroke="#ff8a4c" stroke-width="8"/><path d="M132 41a65 65 0 0 1 0 78M28 41a65 65 0 0 0 0 78" stroke="#ffffffb8"/><path id="barc" d="M41 132a65 65 0 0 0 78 0" stroke="#ff4a36" stroke-width="7"/><path d="M140 72l8 8-8 8M20 72l-8 8 8 8" stroke="#fff" stroke-width="4"/><path d="M72 50l8-9 8 9M72 62l8-9 8 9" stroke="#7be3a5" stroke-width="4.500"/></g><text x="80" y="17" text-anchor="middle" fill="#ffd0a8" font-size="13" font-weight="800" id="nz">نيترو</text><text x="80" y="124" text-anchor="middle" fill="#ffb3a8" font-size="12" font-weight="800">فرامل</text></svg><i id="knob"></i></div></div><div id="wheel" aria-label="المقود"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#0c243066" stroke="#16282f" stroke-width="13"/><circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><path d="M14 46h72v9H62l-5 31H43l-5-31H14z" fill="#16282f"/><circle cx="50" cy="51" r="12" fill="#22404b"/><path d="M50 4v9" stroke="#ff6b4a" stroke-width="6"/></svg></div><button id="bL" aria-label="يسار"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="bR" aria-label="يمين"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="gauge"><div id="spd" class="big">0</div><small>كم/س</small><div id="nit"><b id="nb"></b></div></div>
+ <div id="pedals"><button id="bK">تثبيت</button><button id="bN">نيترو</button><button id="bB">فرامل</button><button id="bG">بنزين</button></div></div>
+</section>
+<div id="fade"></div><div id="flash"></div>
+<section id="over" hidden><div id="card"></div></section>
+
+<script src="three.min.js"></script>
+<script src="world.js"></script>
+<script src="cars.js"></script>
+<script src="cockpit.js"></script>
+<script src="nav.js"></script>
+<script src="showroom.js"></script>
+<script src="music.js"></script>
+<script src="bus.js"></script>
+<script src="arena.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
