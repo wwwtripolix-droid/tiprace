@@ -7,6 +7,9 @@
 <meta name="description" content="لعبة قيادة ثلاثية الأبعاد على طريق الشط في طرابلس: سباق، ميكروباص، درفت وقيادة بلا نهاية.">
 <meta property="og:title" content="سباق طريق الشط">
 <meta property="og:description" content="سق في طرابلس من هاتفك مباشرة، بلا تحميل.">
+<meta name="theme-color" content="#0c2430">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#0c2430;--deep:#0f3240;--sand:#ffe9cf;--coral:#ff6b4a;--sea:#48c4c0;--w:#fff}
@@ -38,8 +41,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px;font-weight:700}
 .stats i{display:block;height:8px;border-radius:4px;background:#1d4757;overflow:hidden;margin-top:3px}
 .stats b{display:block;height:100%;background:var(--sea);transition:width .25s}
-#cols{display:flex;justify-content:center;gap:4px}
-#cols button{width:39px;height:44px;min-height:39px;height:39px;border-radius:50%;border:5px solid var(--ink);box-shadow:0 0 0 2px transparent}
+#cols{display:flex;justify-content:center;align-items:center;gap:4px}
+#cols button{flex:0 1 39px;aspect-ratio:1;min-height:0;height:auto;border-radius:50%;border:5px solid var(--ink);box-shadow:0 0 0 2px transparent}
 #cols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--w)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--deep);border-radius:14px;padding:4px}
 .seg button{border-radius:11px;font-weight:700}
@@ -162,5 +165,6 @@ body:not([data-st=stick]) #xtra{bottom:186px!important}
 <script src="bus.js"></script>
 <script src="arena.js"></script>
 <script src="game.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
 </html>
