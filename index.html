@@ -45,19 +45,21 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .seg button{border-radius:11px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
 #purse{position:absolute;left:16px;top:72px;height:36px;padding:0 14px;border-radius:14px;background:#0c2430b0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}#purse i{width:18px;height:18px;border-radius:50%;background:#f5b93a;border:3px solid #c98512}
+#bMy{position:absolute;left:16px;top:118px;height:44px;padding:0 14px;border-radius:14px;background:#0c2430b0;font-weight:800;pointer-events:auto}
+.mine{background:var(--deep);border-radius:14px;padding:10px;display:grid;gap:8px;text-align:start}.mine .nm{font:700 17px Tajawal,sans-serif;color:#fff;background:var(--ink);border:1px solid #2c5a6b;border-radius:10px;padding:0 12px;min-height:44px;width:100%;user-select:text;-webkit-user-select:text}.mine .tl{display:grid;grid-template-columns:44px auto 44px 1fr auto;gap:6px;align-items:center}.mine .tl span{font-weight:700;font-size:15px;white-space:nowrap}#card .mine button{background:var(--ink);min-height:44px;padding:0 10px;border-radius:10px;font-size:15px}.mine .x{color:#ff9a86}.mine small{font-size:13px;color:#bcd3d8;overflow-wrap:anywhere}
 #opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#opts button{background:var(--deep);border-radius:14px;font-weight:800;line-height:1.2;padding:7px 4px;font-size:16px}#opts small{display:block;font-size:13px;font-weight:500;color:#bcd3d8}#opts button:disabled{opacity:.35}
 #act{display:grid;grid-template-columns:1fr 66px 62px 70px;gap:8px}#act button:not(#go){background:var(--deep);border-radius:16px;font-weight:800}#go.lock{background:#f5b93a;font-size:22px}
 #modes{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,1fr)}#modes button{min-height:40px;font-size:15px;padding:0;white-space:nowrap}
 #go{background:var(--coral);color:#2a0b03;font:400 27px/1 Lalezar,Tajawal,sans-serif;border-radius:16px;min-height:58px}
 #hint{margin:0;font-size:14px;text-align:center;color:#bcd3d8;min-height:1.45em}
 @media(orientation:landscape) and (max-height:620px){
- #gear,#purse{left:calc(min(400px,52vw) + 14px)}#gear{top:auto;bottom:14px}#purse{top:auto;bottom:72px}
+ #gear,#purse{left:calc(min(400px,52vw) + 14px)}#gear{top:auto;bottom:14px}#purse{top:auto;bottom:72px}#bMy{left:calc(min(400px,52vw) + 14px);top:auto;bottom:118px}
  #menu{flex-direction:row;align-items:stretch}#top{flex:1;background:none}
  #panel{width:min(400px,52vw);margin:0;border-radius:0 22px 22px 0;align-content:center;gap:7px;padding:8px 16px;order:2;overflow:auto;touch-action:pan-y}
  #hint{display:none}#go{min-height:48px}}
 </style>
 <section id="menu">
- <div id="top"><div id="purse"><i></i><span id="coins">0</span></div><button id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg></button><h1>سباق طريق الشط</h1><p id="sub">طرابلس · من برج طرابلس إلى السندباد</p></div>
+ <div id="top"><div id="purse"><i></i><span id="coins">0</span></div><button id="bMy">+ سيارتي</button><button id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg></button><h1>سباق طريق الشط</h1><p id="sub">طرابلس · من برج طرابلس إلى السندباد</p></div>
  <div id="panel">
   <div id="pick"><button id="prev" aria-label="السيارة السابقة">›</button><div><h2 id="cname"></h2><p id="cdesc"></p></div><button id="next" aria-label="السيارة التالية">‹</button></div>
   <div class="stats"><div>السرعة<i><b id="s0"></b></i></div><div>التسارع<i><b id="s1"></b></i></div><div>الثبات<i><b id="s2"></b></i></div></div>
@@ -99,7 +101,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 [data-st=arrows] #stick,[data-st=wheel] #stick,[data-st=stick] #wheel,[data-st=stick] #steer button,[data-st=arrows] #wheel,[data-st=wheel] #steer button,[data-gas=auto] #bG,[data-st=stick] #bG,.arena #bK{display:none}[data-gas=auto] #bB,[data-st=stick] #bB{grid-column:1/-1}.arena #bN{grid-column:1/-1}
 .inside #gauge{visibility:hidden}
 [data-side=right] #steer{order:3}[data-side=right] #pedals{order:1}[data-side=right] #gauge{order:2}
-#busbar{position:absolute;top:70px;left:130px;right:14px;background:#0c2430d9;border-radius:14px;padding:8px 12px;display:none;grid-template-columns:1fr auto;gap:2px 8px;text-shadow:none;font-size:15px}.bus #busbar{display:grid}#busbar b{font-size:16px}#busbar i{grid-column:1/-1;height:7px;border-radius:4px;background:#1d4757;overflow:hidden}#busbar u{display:block;height:100%;width:100%}.bus #alert{top:140px}.bus #bN,.mbus #cols,.mbus #prev,.mbus #next{display:none!important}.bus #bK{grid-column:1/-1}.mbus #pick{grid-template-columns:1fr}
+#busbar{position:absolute;top:70px;left:130px;right:14px;background:#0c2430d9;border-radius:14px;padding:8px 12px;display:none;grid-template-columns:1fr auto;gap:2px 8px;text-shadow:none;font-size:15px}.bus #busbar{display:grid}#busbar b{font-size:16px}#busbar i{grid-column:1/-1;height:7px;border-radius:4px;background:#1d4757;overflow:hidden}#busbar u{display:block;height:100%;width:100%}.bus #alert{top:140px}.bus #bN,.mbus #cols,.fixc #cols,.mbus #prev,.mbus #next{display:none!important}.bus #bK{grid-column:1/-1}.mbus #pick{grid-template-columns:1fr}
 #xtra{position:absolute;bottom:138px;left:12px;display:flex;gap:8px;direction:ltr}#xtra button{width:60px;height:50px;border-radius:16px;background:#0c2430a6;border:1.5px solid #ffffff2e;font-weight:800;touch-action:none}#xtra button.on{background:#ffffff80}[data-side=right] #xtra{left:auto;right:12px}[data-st=wheel] #xtra{bottom:180px}[data-st=stick] #xtra{bottom:206px}.arena #xtra{display:none}.hp{display:block;height:9px;border-radius:5px;background:#0c2430aa;overflow:hidden;margin:0 0 5px}.hp i{display:block;height:100%;transition:width .3s}
 #fade{position:fixed;inset:0;background:var(--ink);display:grid;place-items:center;font:400 26px Lalezar,Tajawal,sans-serif;color:var(--sand);text-align:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .4s}#fade.on{opacity:1}#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s}#flash.on{opacity:.85;transition:none}
 #mapbox{position:absolute;top:66px;left:14px;width:104px;pointer-events:auto;cursor:pointer;text-align:center}#mini{width:104px;height:122px;border-radius:16px;border:2px solid #ffffffb0;display:block}#mnext{display:block;margin-top:3px;font-size:13px;font-weight:800}#mnext.hot{color:#ff9a86}.arena #mapbox{display:none}
@@ -155,6 +157,8 @@ body:not([data-st=stick]) #xtra{bottom:186px!important}
 <script src="nav.js"></script>
 <script src="showroom.js"></script>
 <script src="music.js"></script>
+<script src="gltf.js"></script>
+<script src="mycar.js"></script>
 <script src="bus.js"></script>
 <script src="arena.js"></script>
 <script src="game.js"></script>
