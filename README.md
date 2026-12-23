@@ -42,4 +42,4 @@
 
 ## بيانات الخريطة
 
-الشوارع والمباني في `tripoli.js` من [OpenStreetMap](https://www.openstreetmap.org/copyright)، © مساهمو OpenStreetMap، وهذا الملف متاح برخصة [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). ارتفاعات أغلب المباني تقديرية.
+الشوارع والمباني في `tripoli.js` من [OpenStreetMap](https://www.openstreetmap.org/copyright)، © مساهمو OpenStreetMap، وهذا الملف متاح برخصة [ODbL](https://opendatacommons.org/licenses/odbl/1.0/). ارتفاعات أغلب المباني تقديرية.
