@@ -50,27 +50,27 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .seg button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
 .dev{font:800 13px/1.4 Tajawal,sans-serif!important;letter-spacing:.08em;color:#ff8a6b;text-align:right}#card .dev{text-align:center}#splash{position:fixed;inset:0;z-index:9;background:var(--ink);display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;pointer-events:none;animation:spl .5s 1.5s forwards}#splash h2{font-size:clamp(34px,10vw,64px);color:var(--sand)}#splash .dev{margin:0;font-size:22px!important}@keyframes spl{to{opacity:0;visibility:hidden}}#fin,#board{list-style:none;margin:0;padding:0}#fin{display:grid;gap:5px}#fin li,#board li{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}#fin li{background:var(--deep);border-radius:10px;padding:7px 12px;font-weight:700}#fin .me{background:var(--sand);color:var(--ink)}
 #purse{position:absolute;left:16px;top:72px;height:36px;padding:0 14px;border-radius:14px;background:#0c2430b0;display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}#purse i{width:18px;height:18px;border-radius:50%;background:#f5b93a;border:3px solid #c98512}
-#bNe{display:flex;align-items:center;gap:8px}#bNe i{width:16px;height:16px;border-radius:50%}.mbus #bNe{display:none}#bNe,#bMy{position:absolute;left:16px;top:118px;height:44px;padding:0 14px;border-radius:14px;background:#0c2430b0;font-weight:800;pointer-events:auto}#bNe{top:168px}
+#bNe{display:flex;align-items:center;gap:8px}#bNe i{width:16px;height:16px;border-radius:50%}.mbus #bNe,.mbus #bWi{display:none}#bWi[aria-pressed=true]{background:var(--sand)!important;color:var(--ink)}#bNe,#bWi,#bMy{position:absolute;left:16px;top:118px;height:44px;padding:0 14px;border-radius:14px;background:#0c2430b0;font-weight:800;pointer-events:auto}#bNe,#bWi{top:168px}#bWi{left:112px}
 .mine{background:var(--deep);border-radius:14px;padding:10px;display:grid;gap:8px;text-align:start}.mine .nm{font:700 17px Tajawal,sans-serif;color:#fff;background:var(--ink);border:1px solid #2c5a6b;border-radius:10px;padding:0 12px;min-height:44px;width:100%;user-select:text;-webkit-user-select:text}.mine .tl{display:grid;grid-template-columns:44px auto 44px 1fr auto;gap:6px;align-items:center}.mine .tl span{font-weight:700;font-size:15px;white-space:nowrap}#card .mine button{background:var(--ink);min-height:44px;padding:0 10px;border-radius:10px;font-size:15px}.mine .x{color:#ff9a86}.mine small{font-size:13px;color:#bcd3d8;overflow-wrap:anywhere}
 #opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#opts button{background:var(--deep);border-radius:14px;font-weight:800;line-height:1.2;padding:7px 4px;font-size:16px}#opts small{display:block;font-size:13px;font-weight:500;color:#bcd3d8}#opts button:disabled{opacity:.35}
 #act{display:grid;grid-template-columns:1fr 66px 62px 70px;gap:8px}#act button:not(#go){background:var(--deep);border-radius:16px;font-weight:800}#go.lock{background:#f5b93a;font-size:22px}
-#modes{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,1fr)}#modes button:first-child{grid-column:span 2}#modes button{min-height:40px;font-size:14px;padding:0;white-space:nowrap}
+#modes{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,1fr)}#modes button{min-height:40px;font-size:14px;padding:0;white-space:nowrap}
 #go{background:var(--coral);color:#2a0b03;font:400 27px/1 Lalezar,Tajawal,sans-serif;border-radius:16px;min-height:58px}
 #hint{margin:0;font-size:14px;text-align:center;color:#bcd3d8;min-height:1.45em}
 @media(orientation:landscape) and (max-height:620px){
- #gear,#purse{left:calc(min(400px,52vw) + 14px)}#gear,#bRot{top:auto;bottom:14px}#bRot{left:calc(min(400px,52vw) + 70px)}#purse{top:auto;bottom:72px}#bMy,#bNe{left:calc(min(400px,52vw) + 14px);top:auto;bottom:118px}#bNe{bottom:168px}
+ #gear,#purse{left:calc(min(400px,52vw) + 14px)}#gear,#bRot{top:auto;bottom:14px}#bRot{left:calc(min(400px,52vw) + 70px)}#purse{top:auto;bottom:72px}#bMy,#bNe,#bWi{left:calc(min(400px,52vw) + 14px);top:auto;bottom:118px}#bNe,#bWi{bottom:168px}#bWi{left:calc(min(400px,52vw) + 110px)}
  #menu{flex-direction:row;align-items:stretch}#top{flex:1;background:none}
  #panel{width:min(400px,52vw);margin:0;border-radius:0 22px 22px 0;align-content:center;gap:7px;padding:8px 16px;order:2;overflow:auto;touch-action:pan-y}
  #hint{display:none}#go{min-height:48px}#top h1{padding-left:0;font-size:clamp(24px,4.4vw,40px)}}
 @media(orientation:landscape) and (max-height:400px){#panel{gap:5px;padding:6px 14px}#pick button{height:40px;min-height:40px}#pick h2{font-size:24px}#cdesc{display:none}#cols button{flex-basis:33px;border-width:4px}#modes button{min-height:34px}#opts button{padding:3px 4px;font-size:15px}#act button{min-height:44px}}
 </style>
 <section id="menu">
- <div id="top"><div id="purse"><i></i><span id="coins">0</span></div><button id="bMy">+ سيارتي</button><button id="bNe"></button><button id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg></button><button id="bRot" aria-label="أدر الشاشة"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 7a6 6 0 0 1 9-3M16.500 1v3.500H13"/></svg></button><h1>سباق طريق الشط</h1><p id="sub">طرابلس · من برج طرابلس إلى السندباد</p><p class="dev" dir="ltr">DEV BY. BARI GT</p></div>
+ <div id="top"><div id="purse"><i></i><span id="coins">0</span></div><button id="bMy">+ سيارتي</button><button id="bNe"></button><button id="bWi">جناح</button><button id="gear" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg></button><button id="bRot" aria-label="أدر الشاشة"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 7a6 6 0 0 1 9-3M16.500 1v3.500H13"/></svg></button><h1>سباق طريق الشط</h1><p id="sub">طرابلس · من برج طرابلس إلى السندباد</p><p class="dev" dir="ltr">DEV BY. BARI GT</p></div>
  <div id="panel">
   <div id="pick"><button id="prev" aria-label="السيارة السابقة">›</button><div><h2 id="cname"></h2><p id="cdesc"></p></div><button id="next" aria-label="السيارة التالية">‹</button></div>
   <div class="stats"><div>السرعة<i><b id="s0"></b></i></div><div>التسارع<i><b id="s1"></b></i></div><div>الثبات<i><b id="s2"></b></i></div></div>
   <div id="cols" aria-label="لون السيارة"></div>
-  <div class="seg" id="modes" aria-label="نوع اللعب"><button data-v="circ">حلبة درفت</button><button data-v="bus">ميكروباص</button><button data-v="endless">بلا نهاية</button><button data-v="race">سباق</button><button data-v="pass">اجتياز</button><button data-v="drift">درفت</button><button data-v="free">جولة حرة</button></div>
+  <div class="seg" id="modes" aria-label="نوع اللعب"><button data-v="street">درفت شوارع</button><button data-v="circ">حلبة درفت</button><button data-v="bus">ميكروباص</button><button data-v="endless">بلا نهاية</button><button data-v="race">سباق</button><button data-v="pass">اجتياز</button><button data-v="drift">درفت</button><button data-v="free">جولة حرة</button></div>
   <div id="opts"><button id="oS"></button><button id="oT"></button><button id="oD"></button></div>
   <div id="act"><button id="go">انطلق</button><button id="bA">الأغاني</button><button id="bT">تطوير</button><button id="bM">المهمات</button></div>
   <p id="hint"></p>
@@ -130,7 +130,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 /* وضع الجويستيك: إبهام واحد للقيادة، والمساعدات في الجهة الأخرى */
 #xtra svg{width:26px;height:26px;fill:#ffc04a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#xtra #bSL.on,#xtra #bSR.on,#xtra #bSH.on{background:#ffc04a}#xtra .on svg{fill:#241501}
 #sign{position:absolute;top:66px;left:130px;right:112px;background:#0f6b4b;border:2px solid #ffffffd0;border-radius:10px;padding:5px 10px;display:grid;grid-template-columns:1fr;line-height:1.2;text-shadow:none}#sign small{display:none}#sign b{font-size:15px}#sign span{font:400 20px/1.1 Lalezar,Tajawal,sans-serif;color:#ffe08a}.arena #sign,.bus #sign{display:none}
-#board{display:none;position:absolute;top:66px;left:130px;width:128px;background:#0c2430c8;border-radius:12px;padding:6px 10px;font-size:14px;line-height:1.5;font-weight:700;text-shadow:none}.circ #board{display:block}#hud #board{padding:6px 10px}#board .me{color:#ffe08a}.arena.circ #mapbox{display:block}
+#board{display:none;position:absolute;top:66px;left:130px;width:128px;background:#0c2430c8;border-radius:12px;padding:6px 10px;font-size:14px;line-height:1.5;font-weight:700;text-shadow:none}.circ #board{display:block}#hud #board{padding:6px 10px}#board .me{color:#ffe08a}.arena.circ #mapbox{display:block}#tach{display:none;position:absolute;top:58px;right:6px;width:112px;height:112px}.circ #tach{display:block}.circ #gauge{display:none}.arena.circ #nz,.arena.circ #narc{display:inline}.street #mini{height:104px!important;width:104px!important;border-radius:50%;border:0;object-fit:cover}#board .mx{align-items:center;color:#ffe9cf}#board .mx strong{font:400 34px/1.1 Lalezar,Tajawal,sans-serif;color:#7dffb0}#board .mx span{font-size:12px;line-height:1.25;text-align:left}#board .mx b{display:block;color:#ffc04a;font-size:14px}#board .mb{height:6px;border-radius:3px;background:#1d4757;overflow:hidden;margin:3px 0}#board .mb i{background:#7dffb0;height:100%}.street #m1{text-shadow:0 0 14px #ff6b4a,0 2px 6px #000}
 #gauge{position:absolute;top:62px;right:14px;width:88px;bottom:auto;padding:0;order:0}#spd{font-size:44px!important}#nit{display:none}.arena #nit{display:block}#busbar{right:112px;grid-template-columns:1fr;font-size:14px;padding:6px 10px}#busbar b{font-size:14px;line-height:1.2}
 #alert{top:134px;left:130px}.bus #alert{top:150px}#low{position:static;display:block;padding:0}#low #steer{position:absolute;bottom:18px;z-index:1}#low #pedals{position:absolute;bottom:18px;z-index:2}
 [data-side=right] #steer{right:12px}[data-side=right] #pedals{left:12px}[data-side=left] #steer{left:12px}[data-side=left] #pedals{right:12px}
@@ -140,6 +140,7 @@ body:not([data-st=stick]) #xtra{bottom:186px!important}
 @media(max-height:480px){#sign{left:auto;width:190px;right:120px;top:62px;grid-template-columns:1fr auto;align-items:center}#busbar{right:120px;left:auto;width:250px;top:60px}#alert,.bus #alert{top:60px;left:120px;right:auto;max-width:none;width:min(300px,34vw)}#pos{font-size:34px}#gauge{top:54px}#base{bottom:14px}#msg{top:33%}[data-st=stick] #pedals{bottom:142px!important}[data-st=stick] #low #bK{width:62px;height:62px}#xtra button{height:50px}body:not([data-st=stick]) #xtra{bottom:auto!important;top:150px!important;grid-template-columns:repeat(5,1fr);width:240px}body:not([data-st=stick]) #xtra button{grid-column:auto!important;height:44px}}
 .inside #gauge{visibility:visible}
 @media(orientation:landscape) and (max-height:480px){#card.pz{width:min(560px,100%);grid-template-columns:1fr 1fr;padding:16px}#card.pz h2,#card.pz .p{grid-column:1/-1}#mini{height:78px}[data-st=stick] #pedals{bottom:136px!important}[data-st=stick] #low #bK{width:56px;height:56px;font-size:13px}}
+.street #clock{display:none}@media(max-height:480px){.circ #msg{top:22%}.circ #m2{font-size:15px}}
 </style>
 <section id="hud" hidden>
  <div id="bar"><div id="pos" class="big"></div><div id="mid"><div id="track"></div><span id="clock"></span></div>
@@ -148,7 +149,7 @@ body:not([data-st=stick]) #xtra{bottom:186px!important}
  <div id="count" class="big"></div>
  <div id="mapbox"><canvas id="mini" width="220" height="260" role="button" aria-label="افتح الخريطة"></canvas><span id="mnext"></span></div>
  <div id="busbar"><b id="bNext"></b><span id="bOn"></span><i><u id="bSat"></u></i></div>
- <ol id="board"></ol>
+ <ol id="board"></ol><canvas id="tach" width="220" height="220" aria-hidden="true"></canvas>
  <div id="alert" role="status" hidden></div>
  <div id="xtra"><button id="bH" aria-label="البوق">بوق</button><button id="bF" aria-label="النور العالي">نور</button><button id="bSL" aria-label="إشارة يسار"><svg viewBox="0 0 24 24"><path d="M11 5l-7 7 7 7v-4h9V9h-9z"/></svg></button><button id="bSH" aria-label="إشارة انتظار"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.500v.1" stroke="#0c2430"/></svg></button><button id="bSR" aria-label="إشارة يمين"><svg viewBox="0 0 24 24"><path d="M13 5l7 7-7 7v-4H4V9h9z"/></svg></button></div>
  <div id="sign"><small>القادم</small><b id="sN"></b><span id="sD"></span></div>
@@ -171,6 +172,7 @@ body:not([data-st=stick]) #xtra{bottom:186px!important}
 <script src="bus.js"></script>
 <script src="arena.js"></script>
 <script src="circuit.js"></script>
+<script src="street.js"></script>
 <script src="game.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
