@@ -321,6 +321,7 @@ body:not([data-st=stick]) #low #bK,body.arena:not([data-st=stick]) #low #pedals 
 #ply{position:absolute;top:12px;left:14px;z-index:3;direction:ltr;display:flex;align-items:center;gap:4px;height:46px;max-width:min(330px,calc(100vw - 28px));background:#0b1018f0;box-shadow:inset 0 -3px var(--neon),0 6px 18px #0009;padding:0 12px 0 4px;pointer-events:auto}#ply[hidden]{display:none}#ply button{width:46px;height:44px;flex:none;display:grid;place-items:center}#ply svg,#sp svg{width:24px;height:24px;fill:#fff;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}#ply span{font:600 14px/1.25 Changa,Tajawal,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:60px}
 #sp{display:flex;direction:ltr;align-items:center;gap:6px;background:#0c1118;border:1px solid var(--line);padding:4px 10px 4px 4px;position:sticky;top:0;z-index:1}#card #sp button{width:50px;min-height:42px;flex:none;background:#232d3b;display:grid;place-items:center;padding:0;clip-path:none;border-radius:0}#card #sp button:nth-child(2){background:color-mix(in srgb,var(--neon) 40%,#171d27)}#sp span{flex:1;min-width:0;text-align:center;font:600 14px/1.3 Changa,Tajawal,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#card .song .now{color:var(--neon);box-shadow:inset -3px 0 var(--neon)}
 #tabs{grid-template-columns:repeat(6,1fr)!important}
+#ko .rm button{width:78px;min-height:78px!important;padding:4px 2px!important;gap:2px;font-size:12.5px!important}#ko .rm img{width:48px;height:48px;border-radius:50%}#ko .krow button[aria-pressed=true]{background:color-mix(in srgb,var(--neon) 40%,#171d27);box-shadow:inset 0 -3px var(--neon)}#ko .rc button{display:flex;align-items:center;gap:7px;font-size:13.5px!important;padding:0 10px!important}#ko .rc i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #ffffff50}#ko .rs{align-items:center}#ko .rs b{font:700 14px Changa,sans-serif;color:#a9b6c6;padding-inline-end:4px}#ko .rs button{flex:1}@media(orientation:landscape) and (max-height:620px){#ko .rm button{min-height:64px!important;width:68px}#ko .rm img{width:38px;height:38px}#ko{gap:5px}}
 #cols{justify-content:flex-start!important;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;padding:3px 4px}#cols::-webkit-scrollbar{display:none}#cols button{flex:0 0 37px!important}
 </style>
 <div id="fade"><b id="fT"></b><i class="kerb"></i></div><div id="flash"></div>
@@ -341,7 +342,7 @@ body:not([data-st=stick]) #low #bK,body.arena:not([data-st=stick]) #low #pedals 
 <script src="music.js"></script>
 <script src="gltf.js"></script>
 <script src="mycar.js"></script>
-<script src="tune.js"></script>
+<script src="rims.js"></script><script src="tune.js"></script>
 <script src="bus.js"></script>
 <script src="arena.js"></script>
 <script src="circuit.js"></script>
