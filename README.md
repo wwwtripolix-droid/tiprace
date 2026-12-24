@@ -44,31 +44,31 @@
 
 ## بيانات الخريطة
 
-الشوارع والمباني في `tripoli.js` من [OpenStreetMap](https://www.openstreetmap.org/copyright)، © مساهمو OpenStreetMap، وهذا الملف متاح برخصة [ODbL](https://opendatacommons.org/licenses/odbl/1.0/). ارتفاعات أغلب المباني تقديرية. مسار الدائري الثالث من الخريطة، وأغلبه مسجّل فيها «قيد الإنشاء»؛ المباني على جانبيه وجزء من الساحل الشرقي من تصميم اللعبة، والتقاطعات بلا جسور.
+الشوارع والمباني في `tripoli.js` من [OpenStreetMap](https://www.openstreetmap.org/copyright)، © مساهمو OpenStreetMap، وهذا الملف متاح برخصة [ODbL](https://opendatacommons.org/licenses/odbl/1.0/). ارتفاعات أغلب المباني تقديرية. مسار الدائري الثالث من الخريطة؛ المباني على جانبيه وجزء من الساحل الشرقي من تصميم اللعبة، والتقاطعات بلا جسور.
 
 ## السيارات
 
-مجسمات السيارات من تصميم الفنانين التالية أسماؤهم، برخصة [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). عُدّلت: خُفّفت للهاتف، وأزيلت الشعارات، وفُصلت العجلات والطلاء لتغيير اللون. الأسماء في اللعبة ألقاب محلية، واللعبة غير تابعة لأي شركة سيارات.
+مجسمات السيارات من تصميم الفنانين التالية أسماؤهم، برخصة [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). عُدّلت: خُفّفت للهاتف، وأزيلت الشعارات، وفُصلت العجلات والطلاء لتغيير اللون. الأسماء في اللعبة من ابتكارها، واللعبة غير تابعة لأي شركة سيارات.
 
 | في اللعبة | المجسم الأصلي | المصمم |
 |---|---|---|
-| بيكا | [Fiat Uno Turbo I.E Mk2](https://sketchfab.com/3d-models/fiat-uno-turbo-ie-mk2-56df35ff788e4c2a8ca59fcec5fe7158) | boitaloran |
-| النورس | [FREE // Honda E (Detailed Interior) 2021](https://sketchfab.com/3d-models/free-honda-e-detailed-interior-2021-814cf3f8cfd64594b1c4f96e873c3cef) | Alex Murias |
-| الياسمين | [2025 Honda CR-V 1.5 VTEC Turbo CVT](https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005) | Palma123 JAAT |
-| أغبياء | [Mitsubishi Lancer Evolution 6](https://sketchfab.com/3d-models/mitsubishi-lancer-evolution-6-wwwvecarzcom-c3d5dcd8ff724bc88c46760d92fc5188) | vecarz |
-| المرسى | [Toyota GT-86](https://sketchfab.com/3d-models/toyota-gt-86-27a7c524abec49059f9542a0a04ffad9) | Car2022 |
-| الغزالة | [Generic Sedan Car](https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5) | Márcio Meireles |
-| سبها | [Toyota Camry 2020](https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544) | ItsDiyor |
-| تحية | [Honda Civic 2022 (Free Download)](https://sketchfab.com/3d-models/honda-civic-2022-free-download-d5ca29a5d2f341b691118ffb5560b19b) | Ricy |
-| موزة | [2019 Chevrolet Silverado Trail Boss Z71](https://sketchfab.com/3d-models/2019-chevrolet-silverado-trail-boss-z71-652324cc8a974d3a9869ce2b0f3beaaa) | Ddiaz Design |
-| مفخرة | [Toyota Land Cruiser J200 2017](https://sketchfab.com/3d-models/toyota-land-cruiser-j200-2017-374e85a6e18743429f6d9c0e7bbffb3c) | David_Holiday |
-| الدريبي، العتيق | [80 American Sedan - Low poly model](https://sketchfab.com/3d-models/80-american-sedan-low-poly-model-892b2684fb37442299bfad9222cf331c) | Daniel Zhabotinsky |
-| السويحلي، الفهد | [BMW E34 (stance style)](https://sketchfab.com/3d-models/bmw-e34-stance-style-ffe1a3a1bcb34e0bb80f1aa41c9edb46) | Myedsu |
-| عقرب الريح | [Nissan Skyline GT-R C110 Kenmeri '73](https://sketchfab.com/3d-models/nissan-skyline-gt-r-c110-kenmeri-73-1a950b81ee274a0eb8014bd84ba047f5) | Martin Trafas |
-| الصقر | [(FREE) BMW M3 E30](https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422) | Martin Trafas |
-| السلطان | [Chevrolet Camaro SS](https://sketchfab.com/3d-models/chevrolet-camaro-ss-6760772be27b429cb363be2a7759117a) | JC_YTB |
+| ومضة | [Fiat Uno Turbo I.E Mk2](https://sketchfab.com/3d-models/fiat-uno-turbo-ie-mk2-56df35ff788e4c2a8ca59fcec5fe7158) | boitaloran |
+| نسمة | [FREE // Honda E (Detailed Interior) 2021](https://sketchfab.com/3d-models/free-honda-e-detailed-interior-2021-814cf3f8cfd64594b1c4f96e873c3cef) | Alex Murias |
+| رحّال | [2025 Honda CR-V 1.5 VTEC Turbo CVT](https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005) | Palma123 JAAT |
+| إعصار | [Mitsubishi Lancer Evolution 6](https://sketchfab.com/3d-models/mitsubishi-lancer-evolution-6-wwwvecarzcom-c3d5dcd8ff724bc88c46760d92fc5188) | vecarz |
+| شهاب | [Toyota GT-86](https://sketchfab.com/3d-models/toyota-gt-86-27a7c524abec49059f9542a0a04ffad9) | Car2022 |
+| أناقة | [Generic Sedan Car](https://sketchfab.com/3d-models/generic-sedan-car-58c33766470d46e7b2aed542650494e5) | Márcio Meireles |
+| وقار | [Toyota Camry 2020](https://sketchfab.com/3d-models/toyota-camry-2020-236a5a6e2fa6420fbdf641f4800cd544) | ItsDiyor |
+| سراب | [Honda Civic 2022 (Free Download)](https://sketchfab.com/3d-models/honda-civic-2022-free-download-d5ca29a5d2f341b691118ffb5560b19b) | Ricy |
+| عزم | [2019 Chevrolet Silverado Trail Boss Z71](https://sketchfab.com/3d-models/2019-chevrolet-silverado-trail-boss-z71-652324cc8a974d3a9869ce2b0f3beaaa) | Ddiaz Design |
+| شموخ | [Toyota Land Cruiser J200 2017](https://sketchfab.com/3d-models/toyota-land-cruiser-j200-2017-374e85a6e18743429f6d9c0e7bbffb3c) | David_Holiday |
+| تاكسي المدينة، أصالة | [80 American Sedan - Low poly model](https://sketchfab.com/3d-models/80-american-sedan-low-poly-model-892b2684fb37442299bfad9222cf331c) | Daniel Zhabotinsky |
+| تاكسي الميناء، هيبة | [BMW E34 (stance style)](https://sketchfab.com/3d-models/bmw-e34-stance-style-ffe1a3a1bcb34e0bb80f1aa41c9edb46) | Myedsu |
+| أسطورة | [Nissan Skyline GT-R C110 Kenmeri '73](https://sketchfab.com/3d-models/nissan-skyline-gt-r-c110-kenmeri-73-1a950b81ee274a0eb8014bd84ba047f5) | Martin Trafas |
+| فارس | [(FREE) BMW M3 E30](https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422) | Martin Trafas |
+| رعد | [Chevrolet Camaro SS](https://sketchfab.com/3d-models/chevrolet-camaro-ss-6760772be27b429cb363be2a7759117a) | JC_YTB |
 | الميكروباص | [Low Poly Car: Toyota ToyoAce Van](https://sketchfab.com/3d-models/low-poly-car-toyota-toyoace-van-b8abd3caa4864f41aaba6a583591155d) | ROH3D |
-| البرق | [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) | Unity Fan, Darmstadt Graphics Group / Khronos glTF Sample Assets |
+| نيزك | [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) | Unity Fan, Darmstadt Graphics Group / Khronos glTF Sample Assets |
 
 ## الخط
 
