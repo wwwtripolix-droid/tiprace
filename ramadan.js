@@ -1,5 +1,5 @@
 // سباق الشربة: الحق البيت في غرغور قبل المغرب
-const IFTAR = { stages: ['حديقة الحيوان', 'سوق طريق المطار', 'باب العزيزية', 'جزيرة القدس', 'ميدان الجرات', 'السراي الحمراء', 'برج طرابلس', 'مصيف السندباد'], items: [], temp: 100 };
+const IFTAR = { stages: ['حديقة الحيوان', 'سوق طريق المطار', 'باب العزيزية', 'جزيرة القدس', 'جزيرة الجرات', 'السراي الحمراء', 'برج طرابلس', 'مصيف السندباد'], items: [], temp: 100 };
 { const I = IFTAR; let g = null; const basic = (c, o) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false, ...o });
   const COL = ['#ffd06a', '#ff5d4a', '#45e0b0', '#5aa8ff', '#ff8ad0'], WIREM = new THREE.LineBasicMaterial({ color: '#15171b' });
   const bulbG = new THREE.SphereGeometry(.17, 6, 5), bulbM = basic('#ffffff'), fanG = new THREE.CylinderGeometry(.46, .3, .95, 6), fanM = basic('#ffffff'), capG = new THREE.ConeGeometry(.52, .5, 6), capM = new THREE.MeshLambertMaterial({ color: '#a8792c' });
