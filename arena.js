@@ -64,7 +64,7 @@ const angd = a => Math.atan2(Math.sin(a), Math.cos(a));
 // خطوة القيادة. c: x z yaw (اتجاه السيارة) beta (اتجاه الحركة) v السرعة
 function arenaDrive(c, st, brk, hb, dt, ev) { const trk = ARENA.trk, city = ARENA.city, m = c.m, vm = 20.5 * m.v / 63 * (trk ? TRACK.vk * (c.nOn ? 1.2 : 1) : city ? (CITY.vk || 1.75) * (c.nOn ? 1.25 : 1) * lerp(.42, 1, c.ga ?? 1) : 1), acc = (9 + (m.a - 12) * .45) * (trk ? (c.nOn ? 2.1 : 1.35) : city ? (c.nOn ? 2 : 1.05) : 1); let slip = angd(c.yaw - c.beta);
   if (c.v > 6 && hb && Math.abs(st) > .25 || trk && c.v > 13 && Math.abs(st) > (TRACK.street ? .55 : .72)) c.drift = true; if (c.drift && ((Math.abs(slip) < .1 && Math.abs(st) < .2 && !hb) || c.v < 3.5)) c.drift = false;
-  if (brk) c.v = c.v > .4 ? c.v - 22 * dt : Math.max(-7, c.v - 7 * dt); else if (c.v < 0) c.v += 15 * dt; else c.v += c.thr === 0 ? -Math.min(c.v, 3.2 * dt) : Math.max(-7, acc * (1 - (c.v / vm) ** 2)) * dt;
+  if (brk) c.v = c.v > .4 ? c.v - (RAIN.on ? 18 : 22) * dt : Math.max(-7, c.v - 7 * dt); else if (c.v < 0) c.v += 15 * dt; else c.v += c.thr === 0 ? -Math.min(c.v, 3.2 * dt) : Math.max(-7, acc * (1 - (c.v / vm) ** 2)) * dt;
   if (c.v > 0) c.v = Math.max(0, c.v - (Math.abs(Math.sin(slip)) * (trk ? (TRACK.street ? 3.4 : 4.6) : 6.6) + (hb ? 5 : 0)) * dt);
   const rate = st * (c.drift ? (hb ? 2.35 : 1.75) : 1.95) * Math.min(1.1, m.g) * c.v / (Math.abs(c.v) + 4.2) * 1.3 / (city && !c.drift ? 1 + (c.v / 21) ** 2 * .52 : 1); c.w = lerp(c.w || 0, rate, 1 - Math.exp(-dt * (c.drift ? 6 : 10)));
   let w = c.w; if (Math.abs(slip) > .95 && Math.sign(slip) === Math.sign(w)) w *= Math.max(0, 1 - (Math.abs(slip) - .95) * 4); c.yaw += w * dt; slip = angd(c.yaw - c.beta);
