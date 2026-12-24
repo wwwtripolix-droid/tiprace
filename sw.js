@@ -1,5 +1,5 @@
 // الشبكة أولًا حتى تصل التحديثات، والنسخة المحفوظة عند انقطاع الإنترنت
-const C = 'shatt-13', F = ['./', 'three.min.js', 'world.js', 'fx.js', 'cars.js', 'cockpit.js', 'nav.js', 'showroom.js', 'music.js', 'gltf.js', 'mycar.js', 'bus.js', 'arena.js', 'circuit.js', 'street.js', 'mountain.js', 'tripoli.js', 'city.js', 'ramadan.js', 'game.js', 'changa-ar.woff2', 'changa-la.woff2', 'modes.jpg', 'icon-192.png', 'app.webmanifest'];
+const C = 'shatt-14', F = ['./', 'three.min.js', 'world.js', 'fx.js', 'cars.js', 'reallib.js', 'cars-lo.js', 'car-toyoace.js', 'real.js', 'cockpit.js', 'nav.js', 'showroom.js', 'music.js', 'gltf.js', 'mycar.js', 'bus.js', 'arena.js', 'circuit.js', 'street.js', 'mountain.js', 'tripoli.js', 'city.js', 'ramadan.js', 'game.js', 'changa-ar.woff2', 'changa-la.woff2', 'modes.jpg', 'icon-192.png', 'app.webmanifest'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('shatt-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { const r = e.request, u = new URL(r.url), own = u.origin === location.origin; if (r.method !== 'GET' || !own && !/^fonts\.g/.test(u.hostname)) return;
