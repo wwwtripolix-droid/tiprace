@@ -54,6 +54,7 @@
 
 | في اللعبة | المجسم الأصلي | المصمم |
 |---|---|---|
+| سوناتا شامخة | [Hyundai Sonata 2014](https://sketchfab.com/3d-models/hyundai-sonata-2014-7a0e4fa5122e4cc1b57d8b9149916558) | DR1KING100K |
 | ومضة | [Fiat Uno Turbo I.E Mk2](https://sketchfab.com/3d-models/fiat-uno-turbo-ie-mk2-56df35ff788e4c2a8ca59fcec5fe7158) | boitaloran |
 | نسمة | [FREE // Honda E (Detailed Interior) 2021](https://sketchfab.com/3d-models/free-honda-e-detailed-interior-2021-814cf3f8cfd64594b1c4f96e873c3cef) | Alex Murias |
 | رحّال | [2025 Honda CR-V 1.5 VTEC Turbo CVT](https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005) | Palma123 JAAT |
