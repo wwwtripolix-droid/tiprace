@@ -66,11 +66,11 @@ function arenaDrive(c, st, brk, hb, dt, ev) { const trk = ARENA.trk, city = AREN
   if (c.v > 6 && hb && Math.abs(st) > .25 || trk && c.v > 13 && Math.abs(st) > (TRACK.street ? .55 : .72)) c.drift = true; if (c.drift && ((Math.abs(slip) < .1 && Math.abs(st) < .2 && !hb) || c.v < 3.5)) c.drift = false;
   if (brk) c.v = c.v > .4 ? c.v - 22 * dt : Math.max(-7, c.v - 7 * dt); else if (c.v < 0) c.v += 15 * dt; else c.v += c.thr === 0 ? -Math.min(c.v, 3.2 * dt) : Math.max(-7, acc * (1 - (c.v / vm) ** 2)) * dt;
   if (c.v > 0) c.v = Math.max(0, c.v - (Math.abs(Math.sin(slip)) * (trk ? (TRACK.street ? 3.4 : 4.6) : 6.6) + (hb ? 5 : 0)) * dt);
-  const rate = st * (c.drift ? (hb ? 2.35 : 1.75) : 1.95) * Math.min(1.1, m.g) * c.v / (Math.abs(c.v) + 4.2) * 1.3 / (city && !c.drift ? 1 + (c.v / 21) ** 2 * .75 : 1); c.w = lerp(c.w || 0, rate, 1 - Math.exp(-dt * (c.drift ? 6 : 10)));
+  const rate = st * (c.drift ? (hb ? 2.35 : 1.75) : 1.95) * Math.min(1.1, m.g) * c.v / (Math.abs(c.v) + 4.2) * 1.3 / (city && !c.drift ? 1 + (c.v / 21) ** 2 * .52 : 1); c.w = lerp(c.w || 0, rate, 1 - Math.exp(-dt * (c.drift ? 6 : 10)));
   let w = c.w; if (Math.abs(slip) > .95 && Math.sign(slip) === Math.sign(w)) w *= Math.max(0, 1 - (Math.abs(slip) - .95) * 4); c.yaw += w * dt; slip = angd(c.yaw - c.beta);
   if (c.v < .5) c.beta = c.yaw; else c.beta += slip * (1 - Math.exp(-dt * (c.drift ? (trk && TRACK.street ? (hb ? .6 : .8) : hb ? 1.5 : 2.1) : 9)));
   // مساعدة خفيفة على الحلبة: يميل مسار الدرفت مع المنعطف ويبتعد عن الجدار
-  if (trk && c.v > 7 && Math.cos(c.beta - TRACK.at(c.ts).h) > .2) { const a = TRACK.at(c.ts + 4 + c.v * .32), e = c.e || 0, want = a.h - clamp(e / TRACK.hw, -1, 1) * .5, k = 1 - Math.exp(-dt * (c.drift ? 3.2 : .9 * (1 - Math.min(1, Math.abs(st))))), t = angd(want - c.beta) * k; c.beta += t; c.yaw += t * (c.drift ? .75 : 1); }
+  if (trk && c.v > 7 && Math.cos(c.beta - TRACK.at(c.ts).h) > .2) { const a = TRACK.at(c.ts + 4 + c.v * .32), e = c.e || 0, want = a.h - clamp(e / TRACK.hw, -1, 1) * .5, k = 1 - Math.exp(-dt * (c.drift ? 3.2 : .7 * (1 - Math.min(1, Math.abs(st) * 3)))), t = angd(want - c.beta) * k; c.beta += t; c.yaw += t * (c.drift ? .75 : 1); }
   let vx = Math.sin(c.beta) * c.v, vz = -Math.cos(c.beta) * c.v; c.x += vx * dt; c.z += vz * dt;
   // التصادم: دائرتان للسيارة أمامًا وخلفًا
   let hit = 0, hx = 0, hz = 0, near = 9; const R = m.W / 2, F = m.L / 2 - R; const push = (nx, nz, pen, px, pz, sgn) => { c.x += nx * pen; c.z += nz * pen; const vn = vx * nx + vz * nz; if (vn < 0) { hit = Math.max(hit, -vn); hx = px; hz = pz; vx -= nx * vn * 1.3; vz -= nz * vn * 1.3; const rx = Math.sin(c.yaw) * sgn, rz = -Math.cos(c.yaw) * sgn; c.yaw += (rx * nz - rz * nx) * Math.min(.05, -vn * .006); } };
