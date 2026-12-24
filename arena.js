@@ -62,7 +62,7 @@ const ARENA = { ox: -9000, x0: -90, x1: 90, z0: -149.4, z1: -.6, circ: [], rects
 }
 const angd = a => Math.atan2(Math.sin(a), Math.cos(a));
 // خطوة القيادة. c: x z yaw (اتجاه السيارة) beta (اتجاه الحركة) v السرعة
-function arenaDrive(c, st, brk, hb, dt, ev) { const trk = ARENA.trk, city = ARENA.city, m = c.m, vm = 20.5 * m.v / 63 * (trk ? TRACK.vk * (c.nOn ? 1.2 : 1) : city ? 1.75 * (c.nOn ? 1.25 : 1) * lerp(.42, 1, c.ga ?? 1) : 1), acc = (9 + (m.a - 12) * .45) * (trk ? (c.nOn ? 2.1 : 1.35) : city ? (c.nOn ? 2 : 1.05) : 1); let slip = angd(c.yaw - c.beta);
+function arenaDrive(c, st, brk, hb, dt, ev) { const trk = ARENA.trk, city = ARENA.city, m = c.m, vm = 20.5 * m.v / 63 * (trk ? TRACK.vk * (c.nOn ? 1.2 : 1) : city ? (CITY.vk || 1.75) * (c.nOn ? 1.25 : 1) * lerp(.42, 1, c.ga ?? 1) : 1), acc = (9 + (m.a - 12) * .45) * (trk ? (c.nOn ? 2.1 : 1.35) : city ? (c.nOn ? 2 : 1.05) : 1); let slip = angd(c.yaw - c.beta);
   if (c.v > 6 && hb && Math.abs(st) > .25 || trk && c.v > 13 && Math.abs(st) > (TRACK.street ? .55 : .72)) c.drift = true; if (c.drift && ((Math.abs(slip) < .1 && Math.abs(st) < .2 && !hb) || c.v < 3.5)) c.drift = false;
   if (brk) c.v = c.v > .4 ? c.v - 22 * dt : Math.max(-7, c.v - 7 * dt); else if (c.v < 0) c.v += 15 * dt; else c.v += c.thr === 0 ? -Math.min(c.v, 3.2 * dt) : Math.max(-7, acc * (1 - (c.v / vm) ** 2)) * dt;
   if (c.v > 0) c.v = Math.max(0, c.v - (Math.abs(Math.sin(slip)) * (trk ? (TRACK.street ? 3.4 : 4.6) : 6.6) + (hb ? 5 : 0)) * dt);

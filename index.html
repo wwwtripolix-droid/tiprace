@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>سباق طرابلس</title>
-<meta name="description" content="لعبة قيادة ثلاثية الأبعاد في شوارع طرابلس: سباق الشربة، جولة حرة، ميكروباص، درفت وقيادة بلا نهاية.">
+<meta name="description" content="لعبة قيادة ثلاثية الأبعاد في شوارع طرابلس: سباق الشربة، سباق الدائري الثالث، جولة حرة، ميكروباص، درفت وقيادة بلا نهاية.">
 <meta property="og:title" content="سباق طرابلس">
 <meta property="og:description" content="سق في طرابلس من هاتفك مباشرة، بلا تحميل.">
 <meta name="theme-color" content="#080b11">
@@ -29,7 +29,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #sA{display:none}.city #sign #sA:not([hidden]){display:grid;grid-row:1/3;justify-items:center;align-content:center;min-width:52px;font-style:normal;border-inline-end:1px solid #ffffff50;padding-inline-end:8px}#sA svg{width:30px;height:30px;fill:#fff;transition:transform .25s}#sA em{font:800 12px/1.1 Changa,Tajawal,sans-serif;color:#fff;white-space:nowrap}#sA.near svg{fill:#ffd45c}#sA.near em{color:#ffd45c}
 .city #sign:has(#sA:not([hidden])){grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
 .city #alert{top:178px!important;bottom:auto!important;left:12px!important;right:12px!important;width:auto!important}
-.city #sign b,.city #sign span{font-size:13px}
+.city #sign b,.city #sign span{font-size:12.5px;letter-spacing:-.02em}
 @media(orientation:landscape) and (max-height:620px){.city #sign{width:auto!important;max-width:300px!important;min-width:200px}.city #sign b,.city #sign span{font-size:14px}#hud #msg{top:100px!important;left:115px;right:115px;max-width:calc(100% - 330px);padding:3px 14px}.street #hud #msg{top:62px!important;left:270px;right:130px;max-width:calc(100% - 400px)}.city #hud #msg{top:12px!important;left:215px;right:75px;max-width:calc(100% - 290px)}#msg .m1{font-size:17px!important}.city #alert{top:10px!important;left:215px!important;right:110px!important}}
 </style>
 </head>
@@ -85,7 +85,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
    <button data-t="shop"><svg viewBox="0 0 24 24"><path d="M14 6a4.500 4.500 0 0 0-6 5.500L3 17l4 4 5.500-5A4.500 4.500 0 0 0 18 10l-3 2-3-3z"/></svg>الورشة</button>
    <button id="bM"><svg viewBox="0 0 24 24"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></svg>المهمات</button>
    <button id="bA"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg>الأغاني</button></nav>
-  <div class="pane" data-p="race"><div id="modes" aria-label="نوع اللعب"><button data-v="iftar" style="--i:0"><span>سباق الشربة</span></button><button data-v="city" style="--i:1"><span>جولة في المدينة</span></button><button data-v="race" style="--i:2"><span>سباق</span></button><button data-v="street" style="--i:3"><span>درفت شوارع</span></button><button data-v="mount" style="--i:4"><span>درفت الجبل</span></button><button data-v="circ" style="--i:5"><span>حلبة درفت</span></button><button data-v="bus" style="--i:6"><span>ميكروباص</span></button><button data-v="endless" style="--i:7"><span>بلا نهاية</span></button><button data-v="pass" style="--i:8"><span>اجتياز</span></button><button data-v="drift" style="--i:9"><span>درفت البركيجو</span></button><button data-v="free" style="--i:10"><span>البركيجو الحر</span></button></div><p id="hint"></p><div id="opts"><button id="oS"></button><button id="oT"></button><button id="oD"></button></div></div>
+  <div class="pane" data-p="race"><div id="modes" aria-label="نوع اللعب"><button data-v="iftar" style="--i:0"><span>سباق الشربة</span></button><button data-v="ring" style="--i:11"><span>الدائري الثالث</span></button><button data-v="city" style="--i:1"><span>الجولة الحرة</span></button><button data-v="race" style="--i:2"><span>سباق</span></button><button data-v="street" style="--i:3"><span>درفت شوارع</span></button><button data-v="mount" style="--i:4"><span>درفت الجبل</span></button><button data-v="circ" style="--i:5"><span>حلبة درفت</span></button><button data-v="bus" style="--i:6"><span>ميكروباص</span></button><button data-v="endless" style="--i:7"><span>بلا نهاية</span></button><button data-v="pass" style="--i:8"><span>اجتياز</span></button><button data-v="drift" style="--i:9"><span>درفت البركيجو</span></button><button data-v="free" style="--i:10"><span>البركيجو الحر</span></button></div><p id="hint"></p><div id="opts"><button id="oS"></button><button id="oT"></button><button id="oD"></button></div></div>
   <div class="pane" data-p="car"><div class="stats"><div>السرعة<i><b id="s0"></b></i></div><div>التسارع<i><b id="s1"></b></i></div><div>الثبات<i><b id="s2"></b></i></div></div><div id="cols" aria-label="لون السيارة"></div><button id="bMy">أضف سيارتك من الهاتف</button></div>
   <div class="pane" data-p="shop"><div class="lbl"><span>النيون</span><b id="nName"></b></div><div id="neons" aria-label="لون النيون"></div><div class="two"><button id="bT">تطوير السيارة</button><button id="bWi">جناح خلفي</button></div></div>
   <button id="go">انطلق</button>
@@ -197,7 +197,7 @@ h1,h2,.big,#go,#cname{font-family:Changa,Tajawal,sans-serif!important;font-weigh
 .pane{display:none;gap:10px;align-content:start;min-height:206px}[data-tab=race] [data-p=race],[data-tab=car] [data-p=car],[data-tab=shop] [data-p=shop]{display:grid}
 .pane[data-p=race]{margin-inline:0}.pane[data-p=race]>:not(#modes){margin-inline:14px}
 #modes{display:flex!important;gap:2px;overflow-x:auto;scroll-snap-type:x proximity;touch-action:pan-x;padding:2px 14px;scrollbar-width:none;background:none;border-radius:0}#modes::-webkit-scrollbar{display:none}
-#modes button{flex:0 0 154px;height:100px;scroll-snap-align:center;position:relative;padding:0;border-radius:0;background:#1a212c url(modes.jpg) 0 calc(var(--i)*10%)/100% 1100%;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%);filter:saturate(.55) brightness(.72);transition:filter .18s}
+#modes button{flex:0 0 154px;height:100px;scroll-snap-align:center;position:relative;padding:0;border-radius:0;background:#1a212c url(modes.jpg) 0 calc(var(--i)*100%/11)/100% 1200%;clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%);filter:saturate(.55) brightness(.72);transition:filter .18s}
 #modes button span{position:absolute;inset:auto 0 0;padding:20px 24px 5px 10px;text-align:right;font:700 17px/1.15 Changa,sans-serif;color:#fff;background:linear-gradient(#0000,#05070be6);pointer-events:none}
 #modes button[aria-pressed=true]{background-color:#1a212c;filter:none}#modes button[aria-pressed=true] span{padding-bottom:9px}
 #modes button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--neon);box-shadow:0 0 14px 3px var(--neon)}
@@ -253,7 +253,35 @@ h1,h2,.big,#go,#cname{font-family:Changa,Tajawal,sans-serif!important;font-weigh
 @media(orientation:landscape) and (max-height:400px){#cols button{flex-basis:0;border-width:0}#go{min-height:48px}#modes button{height:78px;min-height:0}}
 #hint{margin:0}#card{scrollbar-width:thin}.iftar #mnext{display:none!important}#mid{font-size:14px;line-height:1.15}#card.res .p{position:sticky;bottom:-20px;z-index:1}
 @media(orientation:portrait){#sys{display:grid;grid-template-columns:46px 46px}#purse{grid-column:1/-1;grid-row:2;height:36px;line-height:36px;justify-content:center}#logo h1{font-size:clamp(30px,10vw,46px)}}
-@media(orientation:landscape) and (max-height:620px) and (min-height:360px){#modes button{flex-basis:164px;height:106px!important}}</style>
+@media(orientation:landscape) and (max-height:620px) and (min-height:360px){#modes button{flex-basis:164px;height:106px!important}}
+/* كل شيء ظاهر بلا نزول: القوائم والبطاقات على قد شاشة الهاتف */
+#modes{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:4px!important;overflow:visible;padding:0 10px!important;touch-action:manipulation}
+#modes button,#modes button:first-child{flex:none;grid-column:auto;width:auto;height:clamp(50px,9.4dvh,78px)!important;min-height:0!important;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);background-size:100% 1200%}
+#modes button span{padding:12px 8px 3px 6px!important;font-size:12.5px!important;line-height:1.1!important;white-space:normal!important;overflow:visible!important;letter-spacing:0;text-shadow:0 1px 3px #000}#modes button[aria-pressed=true] span{padding-bottom:6px!important}#modes button[aria-pressed=true]::after{height:4px}
+#modes [data-v=iftar]::before,#modes [data-v=ring]::before{content:"رمضان";position:absolute;top:0;right:0;z-index:1;padding:0 8px 0 9px;background:#ffb61a;color:#1c1200;font:700 11px/1.5 Changa,sans-serif;clip-path:polygon(0 0,100% 0,100% 100%,6px 100%)}#modes [data-v=ring]::before{content:"جديد";background:var(--neon);color:#04110f}
+#panel{gap:7px;padding-bottom:calc(9px + env(safe-area-inset-bottom));max-height:100dvh;overflow:hidden}.pane{min-height:0;gap:7px}
+#pick{grid-template-columns:46px 1fr 46px}#pick button{height:42px;min-height:42px}#pick svg{width:28px;height:28px}#pick h2{font-size:26px;line-height:1}#pick p{font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 0}
+#tabs button{padding:5px 0 4px;font-size:13px;min-height:0}#tabs svg{width:19px;height:19px}
+#panel #hint{font-size:13px;line-height:1.3;min-height:2.6em}#opts button,.two button,#bMy{min-height:42px;font-size:15px;padding:2px 4px;line-height:1.1}#opts small{font-size:12px}#go{min-height:52px;font-size:24px}
+#over{padding:6px}#card{padding:14px 14px 16px;gap:8px;max-height:calc(100dvh - 12px);grid-template-columns:1fr 1fr;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+#card>*{grid-column:1/-1;min-width:0}#card>button:not(.p),#card.res>.p{grid-column:auto}#card>button:only-of-type,#card>.p+button:last-child:nth-last-child(1):nth-child(-n+3){grid-column:1/-1}
+#card h2{font-size:24px!important}#card button{min-height:42px;font-size:15px;padding:0 8px}#card .p{font-size:18px;min-height:44px;position:static!important}#card>p{font-size:14px;line-height:1.35}
+#card .row{grid-template-columns:96px 1fr;font-size:14px;gap:6px}#card .row small{font-size:12px;line-height:1.2}#card .seg button{min-height:34px;font-size:14px;padding:0 3px}#card .row>button{min-height:40px}
+#card dl,#card.res dl{grid-template-columns:1fr auto 1fr auto;font-size:14px;column-gap:9px}#card dt,#card dd{padding:4px 0}#card .coin{font-size:24px;line-height:1.1}#card .coin small{font-size:13px}#card .won{padding:4px 10px;font-size:14px}
+#fin{grid-template-columns:repeat(3,1fr)}#fin li{padding:4px 9px;font-size:14px;gap:4px;justify-content:flex-start}#card .note{font-size:12px;line-height:1.3}#card .dev{display:none}
+.mis{padding:7px 11px;gap:3px 10px;font-size:15px}.vol{font-size:14px}.vol input{height:26px}.add{min-height:42px}#card .chips{gap:5px}#card .chips button{min-height:34px;font-size:13px;padding:0 9px}
+#card.crd{gap:3px;padding-block:10px}#card.crd .row{display:flex!important;gap:8px;font-size:12.5px;line-height:1.25;white-space:nowrap}#card.crd .row a{flex:1;overflow:hidden;text-overflow:ellipsis;font-size:11.5px!important}#card.crd>p{font-size:12px}
+#card.cm{gap:6px;padding:10px 12px 12px;width:min(480px,100%)}#card.cm h2{display:none}.mapw{overflow:auto;touch-action:pan-x pan-y;max-height:calc(100dvh - 238px);display:grid}.mapw canvas{max-height:none!important}#card.cm.core .mapw canvas{max-height:calc(100dvh - 238px)!important}
+#cs{width:100%;min-height:42px;border-radius:0;border:1px solid var(--line);background:#0c1118;color:#fff;font:600 15px Changa,sans-serif;padding:0 10px}#card.cm #fly{grid-column:1/-1;min-height:40px;font-size:14px}#card.cm .p{min-height:44px;bottom:0}
+@media(max-height:620px) and (orientation:portrait){#pick p{display:none}#modes button,#modes button:first-child{height:48px!important}#panel{gap:5px}#panel #hint{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#go{min-height:46px}}
+@media(orientation:landscape) and (max-height:620px){
+ #panel{width:min(440px,54vw);gap:4px;padding:5px 0 6px;align-content:space-between;max-height:100dvh}#pick button{height:34px;min-height:34px}#pick h2{font-size:22px}#tabs button{padding:3px 0 2px;font-size:12.5px;min-height:0}#tabs svg{width:17px;height:17px}
+ .pane{min-height:0;gap:5px}#modes button,#modes button:first-child{height:clamp(35px,11.6dvh,62px)!important}#modes button span{font-size:12px!important;padding-top:6px!important}#modes [data-v=iftar]::before,#modes [data-v=ring]::before{font-size:9px}#panel #hint{display:none!important}#opts button,.two button,#bMy{min-height:36px;font-size:14px}#go{min-height:42px!important;font-size:21px}#cols button,#neons button{height:34px;min-height:34px}
+ #card{width:min(700px,100%)}#card h2{font-size:21px!important}#card.set>.row,#card.tun>.row,#card.snd>.vol{grid-column:auto}#card.set{gap:7px 14px}#fin{grid-template-columns:repeat(6,1fr)}#card dl,#card.res dl{grid-template-columns:1fr auto 1fr auto 1fr auto}#card button{min-height:38px}#card .p{min-height:40px}
+ #card.crd{column-gap:16px}#card.crd .row{grid-column:auto}
+ #card.cm{width:min(840px,100%);grid-template-columns:1fr minmax(170px,.42fr);grid-template-rows:repeat(3,auto) 1fr;align-content:start}#card.cm>*{grid-column:2!important}#card.cm>.mapw{grid-column:1!important;grid-row:1/7}.mapw,#card.cm .mapw canvas{max-height:calc(100dvh - 36px)!important}#card.cm .p{align-self:start}#card.set>h2,#card.sng>h2,#card.sng .note,#card.mist>p{display:none}#card.set,#card.sng,#card.mist{padding-block:10px 12px;gap:6px 14px}#card.sng #sl{grid-template-columns:1fr 1fr;gap:6px}#card.sng .add{min-height:36px}#card.cm.core .mapw canvas{max-height:none!important}
+}
+</style>
 <div id="fade"><b id="fT"></b><i class="kerb"></i></div><div id="flash"></div>
 <section id="over" hidden><div id="card"></div></section>
 
@@ -280,6 +308,7 @@ h1,h2,.big,#go,#cname{font-family:Changa,Tajawal,sans-serif!important;font-weigh
 <script src="tripoli.js"></script>
 <script src="city.js"></script>
 <script src="ramadan.js"></script>
+<script src="ring.js"></script>
 <script src="game.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
