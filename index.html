@@ -283,6 +283,11 @@ h1,h2,.big,#go,#cname{font-family:Changa,Tajawal,sans-serif!important;font-weigh
  #card.crd{column-gap:16px}#card.crd .row{grid-column:auto}
  #card.cm{width:min(840px,100%);grid-template-columns:1fr minmax(170px,.42fr);grid-template-rows:repeat(3,auto) 1fr;align-content:start}#card.cm>*{grid-column:2!important}#card.cm>.mapw{grid-column:1!important;grid-row:1/7}.mapw,#card.cm .mapw canvas{max-height:calc(100dvh - 36px)!important}#card.cm .p{align-self:start}#card.set>h2,#card.sng>h2,#card.sng .note,#card.mist>p{display:none}#card.set,#card.sng,#card.mist{padding-block:10px 12px;gap:6px 14px}#card.sng #sl{grid-template-columns:1fr 1fr;gap:6px}#card.sng .add{min-height:36px}#card.cm.core .mapw canvas{max-height:none!important}
 }
+/* اسم السيارة ووصفها ظاهران دائمًا */
+#pick{padding-top:4px!important}#pick h2{line-height:1.25!important;white-space:nowrap;padding:1px 0}#pick p{display:block!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:13.5px!important;line-height:1.35!important;margin:0!important}
+@media(max-height:620px) and (orientation:portrait){#modes button,#modes button:first-child{height:44px!important}#pick h2{font-size:24px}#panel #hint{white-space:normal!important;font-size:12px!important;line-height:1.3!important;min-height:2.6em!important}}
+@media(orientation:landscape) and (max-height:620px){#pick h2{line-height:1.2!important}#pick p{position:fixed;right:20px;bottom:62px;width:calc(46vw - 40px);max-width:360px;text-align:right;font-size:15px!important;color:#fff!important;text-shadow:0 1px 4px #000,0 0 14px #000!important}}
+@media(orientation:landscape) and (max-height:312px){#tabs svg{display:none}#tabs button{padding:4px 0!important}#pick button{height:28px!important;min-height:28px!important}#pick h2{font-size:19px!important}#modes button,#modes button:first-child{height:clamp(29px,11dvh,34px)!important}#panel{padding:2px 0 4px!important;gap:3px!important}#go{min-height:36px!important}#opts button{min-height:32px!important}}
 </style>
 <div id="fade"><b id="fT"></b><i class="kerb"></i></div><div id="flash"></div>
 <section id="over" hidden><div id="card"></div></section>
