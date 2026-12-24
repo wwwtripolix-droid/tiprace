@@ -21,7 +21,7 @@ HAZ.clear = () => { for (const h of [...HAZ.pot, ...HAZ.rad]) { h.root.visible =
 HAZ.make = (np, nr) => { HAZ.clear(); const L = [3.9, 7.6, 11.3]; HAZ.pot.slice(0, np).forEach((h, i) => { h.s = 420 + (i + Math.random() * .7) * 5300 / np; h.d = L[Math.random() * 3 | 0] + (Math.random() - .5) * 1.6; h.hit = h.dead = false; h.root.visible = true; placeCar(h); }); HAZ.rad.slice(0, nr).forEach((h, i) => { h.s = 1100 + (i + Math.random() * .6) * 4400 / nr; h.d = 15.4; h.told = h.hit = h.dead = false; h.root.visible = true; placeCar(h); }); };
 
 /* ---------- النقود والمهمات ---------- */
-const PRICE = { saqr: 1500, atiq: 1200, jabal: 2500, fahd: 3500, sultan: 5000, barq: 7000 };
+const PRICE = { shas1: 4000, shas2: 4500, saqr: 1500, atiq: 1200, jabal: 2500, fahd: 3500, sultan: 5000, barq: 7000 };
 const UPS = [['e', 'المحرك', 'سرعة وتسارع أعلى'], ['b', 'الفرامل', 'توقف أسرع'], ['g', 'الثبات', 'تحكم أدق في المنعطفات']], upCost = l => [400, 900, 1800][l];
 const MIS = [['km', 'اقطع 8 كم في وضع بلا نهاية', 8, 400], ['close', 'اجتز 15 سيارة من مسافة قريبة', 15, 350], ['radar', 'مرّ على 3 رادارات بالسرعة المسموحة', 3, 300], ['win', 'اربح سباقًا', 1, 500], ['drift', 'اجمع 8000 نقطة درفت', 8000, 400], ['pass', 'اجتز 60 سيارة', 60, 300], ['bus', 'وصّل 25 راكبًا بالحافلة', 25, 450], ['combo', 'اصنع سلسلة اجتياز ×8', 8, 350]];
 function today() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
