@@ -175,7 +175,7 @@ body:not([data-st=stick]) #xtra{bottom:186px!important}
  <div id="tools"><button id="bJ" aria-label="مهام المدينة"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16M12 12v2"/></svg></button><button id="bR2" aria-label="الأغاني: السابقة والتالية"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.500" cy="16" r="2.500"/></svg></button><button id="bC" aria-label="تغيير الكاميرا"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button id="bS" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wav" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg></button><button id="bP" aria-label="إيقاف مؤقت"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div></div>
  <div id="msg"><div class="m1 big" id="m1"></div><div class="m2" id="m2"></div></div>
  <div id="count" class="big"></div>
- <div id="mapbox"><canvas id="mini" width="220" height="260" role="button" aria-label="افتح الخريطة"></canvas><span id="mnext"></span></div>
+ <div id="mapbox"><canvas id="mini" width="220" height="260" role="button" aria-label="افتح الخريطة"></canvas><button id="m3s" aria-label="مدى الخريطة">±</button><span id="mnext"></span></div><div id="dirA" hidden aria-hidden="true"><div><svg id="dirR" viewBox="0 0 100 100"><path class="d" d="M50 10L88 62H64V94H36V62H12Z"/><path class="u" d="M50 4L88 56H64V88H36V56H12Z"/></svg></div><b id="dirT"></b></div>
  <div id="busbar"><b id="bNext"></b><span id="bOn"></span><i><u id="bSat"></u></i></div>
  <ol id="board"></ol><div id="soup" hidden><svg viewBox="0 0 32 32"><path d="M3 15h26c0 7-5 11-9 12v2h-8v-2c-4-1-9-5-9-12z"/><path d="M11 11c-2-2 2-4 0-7M17 11c-2-2 2-4 0-7M23 11c-2-2 2-4 0-7" fill="none" stroke-width="2.200" stroke-linecap="round"/></svg><div><b id="sT"></b><i><u id="sB"></u></i></div></div><canvas id="tach" width="220" height="220" aria-hidden="true"></canvas>
  <div id="alert" role="status" hidden></div>
@@ -347,9 +347,18 @@ body:not([data-st=stick]) #low #bK,body.arena:not([data-st=stick]) #low #pedals 
 .rt{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;direction:ltr}#card .rt button{min-height:42px;padding:0;font-size:16px;clip-path:none}.tg{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}#vm{width:100%;background:#0b1018;color:#fff;border:1px solid #3a4655;padding:8px 10px;font:500 16px Tajawal,Changa,sans-serif;resize:none;user-select:text;-webkit-user-select:text}
 .cw{display:grid;gap:1px;padding:9px 14px;background:#2a1518;box-shadow:inset 0 -3px #ff5a48;grid-column:1/-1}.cw.ok{background:#2b210a;box-shadow:inset 0 -3px #ffb81c}.cw b{font-size:18px}.cw.ok b{color:#ffcf5c}.cw span{font-size:14px}
 @media(orientation:landscape) and (max-height:620px){#card.crr{width:min(720px,100%);grid-template-columns:1fr 1fr;align-content:start;column-gap:14px}#card.crr h2,#card.crr .p{grid-column:1/-1}#card.crr h2{font-size:21px!important}#card.crr>.ch{grid-column:1;grid-template-columns:repeat(2,1fr);align-content:start;grid-row:2}#card.crr>.ev{grid-column:2;grid-row:2}#card.crr>.note{grid-column:1/-1;margin:0}#card.crr>.gr{grid-column:1/-1}#card .ev button{min-height:42px;padding:3px 12px}#card.vce{width:min(620px,100%);gap:6px}#card.vce .rt button{min-height:36px}}
+
+#dirA{position:absolute;left:50%;top:calc(46px + env(safe-area-inset-top));transform:translateX(-50%);width:74px;text-align:center;pointer-events:none}#dirA[hidden]{display:none}#dirA div{perspective:190px;height:52px}#dirR{width:62px;height:62px;margin-top:-4px;overflow:visible;transform-origin:50% 50%;filter:drop-shadow(0 3px 3px #000a)}#dirR .d{fill:#04524c}#dirR .u{fill:#19f2df;stroke:#eafffd;stroke-width:3;stroke-linejoin:round}#dirT{display:block;font:700 14px/1 Changa,sans-serif;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000}
+#m3s{display:none}.city:not([data-m3=off]) #mini,.city.street:not([data-m3=off]) #mini{width:150px!important;height:106px!important;border-radius:0!important;box-shadow:0 0 0 2px #0b0f16,0 0 0 3.5px var(--neon)!important;background:none}.city:not([data-m3=off]) #mapbox{width:150px;position:absolute}.city:not([data-m3=off]) #m3s{display:grid;place-items:center;position:absolute;right:0;bottom:22px;width:34px;height:34px;min-height:0;padding:0;background:#0b1018d0;color:#fff;font:700 19px/1 Changa,sans-serif}.iftar #mapbox #m3s{bottom:0!important}
+.city:not([data-m3=off]) #mnext{background:#0b1018d0;margin-top:3px;font-size:13px}
+@media(orientation:portrait){.city:not([data-m3=off]) #mini,.city.street:not([data-m3=off]) #mini{width:118px!important;height:112px!important}.city:not([data-m3=off]) #mapbox{width:118px}.city #hud #sign{left:142px!important}#dirA{top:calc(128px + env(safe-area-inset-top))}}
+@media(orientation:landscape) and (max-height:620px){.city:not([data-m3=off]) #job{left:176px}}
+#m3{position:fixed;inset:0;z-index:20;touch-action:none}#m3c{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#m3h{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);margin:0;padding:5px 14px;background:#0b1018c9;font:600 13.5px/1.4 Changa,Tajawal,sans-serif;color:#fff;max-width:88vw;width:max-content;text-align:center;pointer-events:none}#m3o{position:absolute;left:10px;bottom:66px;font-size:10.5px;color:#cfdbe4;pointer-events:none}
+#m3z{position:absolute;right:calc(12px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:grid;gap:7px}#m3z button{min-width:50px;min-height:48px;padding:0 10px;background:#0b1018e6;color:#fff;font:700 20px/1 Changa,sans-serif}#m3z [data-a=me]{font-size:14px}#m3b{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:7px;padding:9px max(12px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#0b1018e6}#m3b>*{flex:1 1 140px;min-height:46px;margin:0;padding:0 12px;color:#fff;background:#222c39;border:0;font:700 16px Changa,Tajawal,sans-serif}#m3b .p{background:linear-gradient(#ffc848,#ffa50a);color:#1c1200}#m3b [hidden]{display:none}
+@media(orientation:portrait){#m3 #m3o{bottom:calc(124px + env(safe-area-inset-bottom))}}
 /* ملاءمة كل الشاشات */
 .wide #menu,.tall #menu,.wide #card,.tall #card{zoom:var(--z)}.wide #card,.tall #card{max-height:calc(94dvh/var(--z))}
-:is(.wide,.tall) :is(#bar,#msg,#mapbox,#busbar,#board,#soup,#tach,#alert,#need,#bOut,#bAct,#drag,#job,#sign,#bX,#xtra){zoom:var(--z)}
+:is(.wide,.tall) :is(#bar,#msg,#mapbox,#dirA,#busbar,#board,#soup,#tach,#alert,#need,#bOut,#bAct,#drag,#job,#sign,#bX,#xtra){zoom:var(--z)}
 .wide #menu{flex-direction:row;background:linear-gradient(90deg,#080b11 0,#080b11e8 340px,#080b1100 560px)}.wide #top{flex:1;order:1;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:20px max(24px,env(safe-area-inset-right)) 20px 10px}.wide #sys{align-self:flex-start}.wide #logo h1{font-size:44px}
 .wide #panel{order:2;width:430px;max-width:none;margin:0;align-content:center;background:none;padding:10px 0 14px max(10px,env(safe-area-inset-left));max-height:100%;overflow:auto;scrollbar-width:none}
 .tall #panel{max-width:none;width:100%}.tall #logo h1{font-size:46px}
@@ -357,7 +366,7 @@ body:not([data-st=stick]) #low #bK,body.arena:not([data-st=stick]) #low #pedals 
 @media(orientation:landscape) and (max-height:620px){#panel{zoom:var(--fz,1);max-height:calc(100dvh/var(--fz,1))!important}#sys{gap:4px!important}#sys>*{padding-inline:9px!important}#panel{padding-left:env(safe-area-inset-left)!important}}
 @media(orientation:landscape) and (max-height:620px) and (max-width:800px){#sys>*{font-size:13px!important;padding-inline:6px!important;min-width:38px!important;width:auto!important}}
 .foot #sign{visibility:hidden}
-@media(orientation:portrait){#need{top:calc(246px + env(safe-area-inset-top))}.tall #bOut,.tall #bAct{bottom:150px}}
+@media(orientation:portrait){#need{top:calc(296px + env(safe-area-inset-top))}#m3o{bottom:128px}.tall #bOut,.tall #bAct{bottom:150px}}
 </style>
 <div id="fade"><b id="fT"></b><i class="kerb"></i></div><div id="flash"></div>
 <section id="over" hidden><div id="card"></div></section>
@@ -387,7 +396,7 @@ body:not([data-st=stick]) #low #bK,body.arena:not([data-st=stick]) #low #pedals 
 <script src="city.js"></script>
 <script src="ramadan.js"></script>
 <script src="ring.js"></script><script src="rain.js"></script>
-<script src="react.js"></script><script src="pads.js"></script><script src="life.js"></script><script src="foot.js"></script><script src="career.js"></script><script src="airport.js"></script><script src="drag.js"></script>
+<script src="react.js"></script><script src="pads.js"></script><script src="life.js"></script><script src="foot.js"></script><script src="career.js"></script><script src="map3.js"></script><script src="airport.js"></script><script src="drag.js"></script>
 <script src="game.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>
