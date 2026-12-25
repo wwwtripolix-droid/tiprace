@@ -26,7 +26,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <style>
 #msg{top:178px;inset-inline:12px;display:flex;justify-content:center;align-items:baseline;gap:8px;flex-wrap:wrap;width:fit-content;max-width:calc(100% - 24px);margin-inline:auto;padding:4px 14px;border-radius:14px;background:#080b11c4;opacity:0;transition:opacity .2s;pointer-events:none}
 #hud #msg{top:200px!important}#msg.on{opacity:1}#msg .m1{font-size:19px!important;line-height:1.35}#msg .m2{font-size:14px;min-height:0}#msg .m2:empty,#msg .m1:empty{display:none}
-#sA{display:none}.city #sign #sA:not([hidden]){display:grid;grid-row:1/3;justify-items:center;align-content:center;min-width:52px;font-style:normal;border-inline-end:1px solid #ffffff50;padding-inline-end:8px}#sA svg{width:30px;height:30px;fill:#fff;transition:transform .25s}#sA em{font:800 12px/1.1 Changa,Tajawal,sans-serif;color:#fff;white-space:nowrap}#sA.near svg{fill:#ffd45c}#sA.near em{color:#ffd45c}
+#sA{display:none}.city #sign #sA:not([hidden]){display:grid;grid-row:1/3;justify-items:center;align-content:center;min-width:52px;font-style:normal;border-inline-end:1px solid #ffffff50;padding-inline-end:8px}#sA svg{width:30px;height:30px;fill:#fff}#sA em{font:800 12px/1.1 Changa,Tajawal,sans-serif;color:#fff;white-space:nowrap}#sA.near svg{fill:#ffd45c}#sA.near em{color:#ffd45c}
 .city #sign:has(#sA:not([hidden])){grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
 .city #alert{top:178px!important;bottom:auto!important;left:12px!important;right:12px!important;width:auto!important}
 .city #sign b,.city #sign span{font-size:12.5px;letter-spacing:-.02em}
@@ -367,6 +367,8 @@ body:not([data-st=stick]) #low #bK,body.arena:not([data-st=stick]) #low #pedals 
 @media(orientation:landscape) and (max-height:620px) and (max-width:800px){#sys>*{font-size:13px!important;padding-inline:6px!important;min-width:38px!important;width:auto!important}}
 .foot #sign{visibility:hidden}
 @media(orientation:portrait){#need{top:calc(296px + env(safe-area-inset-top))}#m3o{bottom:128px}.tall #bOut,.tall #bAct{bottom:150px}}
+.city:not(.foot):not(.dragm):not(.air) #xtra{display:grid;width:112px!important;grid-template-columns:1fr 1fr!important;gap:8px}.city #xtra #bSL,.city #xtra #bSH,.city #xtra #bSR{display:none}.city.foot #xtra{display:none!important}
+.city #hud #sign #sD{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.25}
 </style>
 <div id="fade"><b id="fT"></b><i class="kerb"></i></div><div id="flash"></div>
 <section id="over" hidden><div id="card"></div></section>
