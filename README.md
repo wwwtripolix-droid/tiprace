@@ -4,6 +4,8 @@
 
 **العب الآن:** https://wwwtripolix-droid.github.io/tiprace/
 
+**حمّل تطبيق الأندرويد:** https://wwwtripolix-droid.github.io/tiprace/get/ (النسخة 2.7)
+
 **DEV BY. BARI GT**
 
 ## أنواع اللعب
@@ -14,6 +16,9 @@
 - **درفت الجبل:** نزلة جبل غريان ليلًا. كل مقطع بلا اصطدام يرفع المضاعف حتى ×20.
 - **درفت شوارع:** ثلاث دقائق في شوارع طرابلس ليلًا، والمضاعف يصل إلى ×5.
 - **حلبة درفت:** لفتان ليليتان ضد ثلاثة منافسين، والأعلى نقاطًا يفوز.
+- **مود الإسعاف:** استلم البلاغ، خذ المريض ووصّله إلى المستشفى، بسيارات هيونداي H1 وكيا سيدونا ومرسيدس سبرينتر.
+- **طريق المطار والمطار:** سباق طريق المطار، ودرفت وسباق في مطار معيتيقة والمطار العالمي.
+- **دراق ريس:** سباق خط مستقيم ضد منافس.
 - **ميكروباص:** اجمع الركاب من محطة بورقيبة ووصّلهم على خط الشط.
 - **بلا نهاية:** أطول مسافة قبل أن تتعطل السيارة.
 - **سباق:** ضد خمسة منافسين.
@@ -33,14 +38,14 @@
 | بوق / نور | H / F | طلب الإفساح |
 | الإشارات | Z / X | إشارة يسار ويمين |
 | تثبيت | T | تثبيت السرعة |
+| الكاميرا / النظر للخلف | C / V | تبديل المنظر |
+| الخريطة | M | فتح الخريطة |
+| النزول | E | النزول من السيارة |
+| إيقاف | P أو Esc | إيقاف مؤقت |
 
 ## سيارتي
 
 من زر «+ سيارتي» تفتح ملف سيارة بصيغة GLB من هاتفك. يبقى الملف في متصفحك فقط ولا يُرفع إلى أي مكان.
-
-## التشغيل
-
-ارفع الملفات على أي استضافة وافتح `index.html`. لا تحتاج اللعبة إلى تثبيت أو بناء.
 
 الألحان أصلية ومن تصميم اللعبة. تستخدم اللعبة مكتبة [three.js](https://threejs.org) برخصة MIT.
 
@@ -73,7 +78,18 @@
 | فارس | [(FREE) BMW M3 E30](https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422) | Martin Trafas |
 | رعد | [Chevrolet Camaro SS](https://sketchfab.com/3d-models/chevrolet-camaro-ss-6760772be27b429cb363be2a7759117a) | JC_YTB |
 | الميكروباص | [Low Poly Car: Toyota ToyoAce Van](https://sketchfab.com/3d-models/low-poly-car-toyota-toyoace-van-b8abd3caa4864f41aaba6a583591155d) | ROH3D |
+| إسعاف هيونداي H1 | [Hyundai Starex 2018](https://sketchfab.com/3d-models/0cd483437f464f00b0d892d4cf31e479) | beastblox124 |
+| إسعاف كيا سيدونا | [Kia Carnival](https://sketchfab.com/3d-models/kia-carnival-85cc817cc9984fafb879760df5af3ae8) | Nieve5677 |
+| إسعاف مرسيدس سبرينتر | [2019 Mercedes-Benz Sprinter](https://sketchfab.com/3d-models/2019-mercedes-benz-sprinter-5788a290ddb5483fbbd5831aeef829a1) | tonielpro520 |
 | نيزك | [Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) | Unity Fan, Darmstadt Graphics Group / Khronos glTF Sample Assets |
+
+## الطائرات والأشخاص
+
+الطائرات من [fr24-3d-models](https://github.com/Flightradar24/fr24-3d-models) وFlightGear برخصة GPL v2، والأشخاص من [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) برخصة MIT. نصوص الرخص في مجلد `licenses`.
+
+## تطبيق أندرويد
+
+مصدر التطبيق في مجلد `android`، ويُبنى بالأمر `bash android/build.sh`. ملف التوقيع وكلمة سره غير موجودين هنا، ويجب أن يبقيا عند صاحب اللعبة فقط.
 
 ## الخط
 

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سباق طرابلس - حمّل اللعبة مجانًا</title>
+<meta name="description" content="لعبة سيارات ليبية في شوارع طرابلس. مجانية للأندرويد، وتعمل على الآيفون من المتصفح.">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:url" content="https://wwwtripolix-droid.github.io/tiprace/get/">
+<meta property="og:title" content="سباق طرابلس - لعبة ليبية مجانية">
+<meta property="og:description" content="سوق في طريق الشط وغرغور والدائري الثالث من هاتفك. فكرة وتطوير BARI GT.">
+<meta property="og:image" content="https://wwwtripolix-droid.github.io/tiprace/get/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../tripoli-192.png">
+<style>
+@font-face{font-family:C;src:url(../changa-ar.woff2);font-weight:200 800;unicode-range:U+0600-06FF}
+@font-face{font-family:C;src:url(../changa-la.woff2);font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0d12;color:#f3efe6;font:500 17px/1.7 C,sans-serif}
+.hero{position:relative;height:min(56vw,460px);min-height:230px;background:url(share.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0d1200 55%,#0b0d12)}
+main{max-width:560px;margin:auto;padding:6px 20px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:34px;line-height:1.25;margin:0;font-weight:800}
+.bar{width:150px;height:9px;margin:10px 0 14px;background:repeating-linear-gradient(115deg,#ffb31a 0 11px,#2a2215 11px 22px)}
+p{margin:0 0 18px}
+a.b{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:20px;padding:13px 16px;margin:0 0 6px;background:#ffb31a;color:#14100a}
+a.b.o{background:none;color:#f3efe6;box-shadow:inset 0 0 0 2px #59606e}
+a.b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+small{display:block;color:#aab0bb;font-size:15px;margin:0 0 20px}
+section{border-top:1px solid #262b35;padding-top:14px;margin-top:8px}
+h2{font-size:20px;margin:0 0 6px}
+ol{margin:0 0 18px;padding-inline-start:22px}
+.dev{direction:ltr;text-align:right;color:#ffcf5c;font-weight:700;margin:0}
+</style>
+</head>
+<body>
+<div class="hero" role="img" aria-label="لقطة من لعبة سباق طرابلس"></div>
+<main>
+<h1>سباق طرابلس</h1><div class="bar"></div>
+<p>لعبة سيارات ليبية في شوارع العاصمة: طريق الشط وغرغور والدائري الثالث ومعيتيقة، وسباق الشربة قبل المغرب.</p>
+<div id="btns">
+<div id="and"><a class="b" id="apk" href="Sibaq-Tarabulus.apk">حمّل للأندرويد</a><small>مجانية، 14 ميغا، أندرويد 7 فما فوق، وتعمل بلا إنترنت.</small></div>
+<div id="ios"><a class="b o" href="../">العب من المتصفح</a><small>للآيفون والكمبيوتر، بلا تحميل.</small></div>
+</div>
+<section id="ha"><h2>تثبيت الأندرويد</h2><ol><li>اضغط «حمّل للأندرويد» وافتح الملف.</li><li>اسمح بالتثبيت من هذا المصدر.</li><li>اضغط «تثبيت». قد يظهر تنبيه لأن اللعبة من خارج المتجر.</li></ol></section>
+<section id="hi"><h2>على الآيفون</h2><ol><li>افتح هذه الصفحة في Safari واضغط «العب من المتصفح».</li><li>اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li><li>افتح اللعبة من الأيقونة.</li></ol></section>
+<p class="dev">DEV BY. BARI GT</p>
+</main>
+<script>
+var u = navigator.userAgent, I = /iPhone|iPad|iPod/.test(u), A = /Android/.test(u), $ = function (i) { return document.getElementById(i); };
+if (I) { $('btns').prepend($('ios')); $('ha').before($('hi')); document.querySelector('#ios a').classList.remove('o'); $('apk').classList.add('o'); }
+// متصفح فيسبوك الداخلي يمنع أحيانًا تنزيل التطبيقات: نفتح التنزيل في كروم
+if (A && /FBAN|FBAV|Instagram|Messenger/.test(u)) { var p = new URL('Sibaq-Tarabulus.apk', location.href); $('apk').href = 'intent://' + p.host + p.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(p.href) + ';end'; }
+</script>
+</body>
+</html>
